@@ -1,5 +1,8 @@
 # Catalog Update Log
 
+## 2026-12-04
+* **Creation**: Added the Alpha Composition deletion policy of Crossplane v2.5.0 (`Background`, `Foreground`, `Pipeline`), including function-ordered teardown, and noted it on the Composition, composite resource model and composition functions pages.
+
 ## 2026-11-22
 * **Update**: Documented the graceful stop of xprin v0.7.0 runs on Ctrl-C or SIGTERM, which finishes running test cases and removes containers, the network and temporary directories.
 * **Creation**: Added `xprin test --parallel`, available since xprin v0.7.0, which runs up to N test cases at once while each waits only for its `needs`.

@@ -36,6 +36,9 @@ sources:
   - id: composition-compatibility-filter-compares-the-reconciled-xr-gvk
     resource: 'https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/internal/controller/apiextensions/composite/api.go#L267-L280'
     title: 'Composition compatibility filter compares the reconciled XR GVK'
+  - id: v2-5-0-deletion-policy
+    resource: 'https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L79-L101'
+    title: 'v2.5.0 Composition deletionPolicy schema'
 crossplane_release: v2.3.3
 documentation_series: v2.3
 source_repository: crossplane/crossplane
@@ -59,6 +62,11 @@ feature_state: Stable by repository default
 
 When `spec` is present, `spec.compositeTypeRef` is required and immutable, and requires an `apiVersion` and `kind`.[^composite-type-reference] The root schema does not itself mark `spec` required. Mode defaults to—and currently permits only—`Pipeline`; Pipeline mode requires a pipeline.[^composition-mode-and-validation] A pipeline
 has 1–99 uniquely named steps, each requiring `step` and `functionRef`.[^pipeline-step-requirements] A step may contain arbitrary embedded Kubernetes input and resource or schema requirements.[^step-input-and-requirements]
+
+Crossplane v2.5.0 adds an optional, Alpha `spec.deletionPolicy` with the values
+`Background`, `Foreground`, and `Pipeline`. It is ignored unless Crossplane runs
+with `--enable-function-controlled-deletion`; see
+[Composition deletion policy](composite-resource-deletion-policy.md).[^v2-5-0-deletion-policy]
 
 # Behavior
 
@@ -93,6 +101,7 @@ Legacy connection-secret workflows are outside this foundational scope.
 [^composition-mode-and-validation]: [Composition mode and validation](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L79-L98)
 [^pipeline-step-requirements]: [Pipeline step requirements](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L246-L258)
 [^step-input-and-requirements]: [Step input and requirements](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L144-L245)
+[^v2-5-0-deletion-policy]: [v2.5.0 Composition deletionPolicy schema](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L79-L101)
 [^function-ordering-and-xr-compatibility]: [Function ordering and XR compatibility](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/compositions.md#L205-L251)
 [^typereference-fields-and-constructor]: [TypeReference fields and constructor](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/apis/apiextensions/v1/composition_common.go#L44-L55)
 [^xrd-referenceable-gvk-derivation]: [XRD referenceable GVK derivation](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/apis/apiextensions/v2/xrd_types.go#L287-L298)
