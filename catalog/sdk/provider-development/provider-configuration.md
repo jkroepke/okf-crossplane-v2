@@ -4,8 +4,11 @@ title: Provider configuration, credential extraction, and usage tracking
 description: Implement namespaced and cluster-scoped provider configuration with typed usage records and provider-specific credential handling.
 resource: https://github.com/crossplane/provider-template/tree/a74b386da0ec848036e16ff0a207c5a16bc9827f/apis/v1alpha1
 tags: [crossplane, provider-development, sdk, providerconfig, credentials]
-generated: { by: "process:crossplane-okf-generation", at: "2026-08-20T23:09:30Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-04T14:30:00Z" }
 sources:
+  - id: v2-5-0-pcu-protection
+    resource: 'https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/resource/providerconfig.go#L167-L212'
+    title: 'crossplane-runtime v2.5.0 ProviderConfigUsageCleaner'
   - id: provider-config-types
     resource: 'https://github.com/crossplane/provider-template/blob/a74b386da0ec848036e16ff0a207c5a16bc9827f/apis/v1alpha1/types.go#L22-L110'
     title: Template ProviderConfig, credentials, and usage types
@@ -99,6 +102,9 @@ Managed resources carry the typed reference described in
 [managed-resource API contracts](managed-resource-apis.md). The connector uses
 the resolved configuration to create the client used by the
 [managed reconciler lifecycle](managed-reconciler.md).
+From crossplane-runtime v2.5.0, the managed reconciler also protects each usage
+with a finalizer until external teardown finishes; see
+[ProviderConfig deletion protection](provider-config-deletion-protection.md).[^v2-5-0-pcu-protection]
 
 [^provider-config-types]: [Template ProviderConfig, credentials, and usage types](https://github.com/crossplane/provider-template/blob/a74b386da0ec848036e16ff0a207c5a16bc9827f/apis/v1alpha1/types.go#L22-L110)
 [^provider-config-schema]: [Generated ProviderConfig credential schema](https://github.com/crossplane/provider-template/blob/a74b386da0ec848036e16ff0a207c5a16bc9827f/package/crds/template.crossplane.io_providerconfigs.yaml#L52-L112)
@@ -108,3 +114,4 @@ the resolved configuration to create the client used by the
 [^typed-usage-tracker]: [Typed ProviderConfig usage tracker](https://github.com/crossplane/crossplane-runtime/blob/fcf6aaa11ef4b56b9a8b1b91a446e0f6b8fc2827/pkg/resource/providerconfig.go#L157-L207)
 [^provider-config-examples]: [Template Secret credential examples](https://github.com/crossplane/provider-template/blob/a74b386da0ec848036e16ff0a207c5a16bc9827f/examples/provider/config.yaml#L15-L38)
 [^readme-secret-only-description]: [README ProviderConfig summary](https://github.com/crossplane/provider-template/blob/a74b386da0ec848036e16ff0a207c5a16bc9827f/README.md#L3-L10)
+[^v2-5-0-pcu-protection]: [crossplane-runtime v2.5.0 ProviderConfigUsageCleaner](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/resource/providerconfig.go#L167-L212)

@@ -1,6 +1,7 @@
 # Catalog Update Log
 
 ## 2026-12-04
+* **Creation**: Added ProviderConfig deletion protection from crossplane-runtime v2.5.0, where a ProviderConfigUsage finalizer keeps the ProviderConfig until managed resources finish deleting, and linked it from the provider configuration, managed reconciler and ProviderConfig reference pages.
 * **Creation**: Added composition function credentials, including `resolvePolicy: Optional` from Crossplane v2.5.0, which runs a step without a credential whose Secret does not exist yet.
 * **Creation**: Added CompositionRevision garbage collection with `unusedRevisionHistoryLimit`, Alpha in Crossplane v2.5.0, and linked it from the Composition and XRD revision-policy sections.
 * **Creation**: Added Alpha OCI digest references for Composition and Operation pipeline steps in Crossplane v2.5.0, with external FunctionRevisions and canary function upgrades, and updated the Composition, Function package, composition and operation function pages and the superseded controlled-rollout design page.
