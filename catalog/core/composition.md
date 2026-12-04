@@ -4,8 +4,11 @@ title: Composition
 description: The current cluster-scoped API for an ordered Crossplane Function pipeline compatible with an XR type.
 resource: https://github.com/crossplane/crossplane
 tags: [crossplane, core, composition, functions]
-generated: { by: "process:okf-v0.2-migration", at: "2026-08-20T06:45:13Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-04T13:30:00Z" }
 sources:
+  - id: v2-5-0-unused-revision-history-limit
+    resource: 'https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L322-L333'
+    title: 'v2.5.0 Composition unusedRevisionHistoryLimit schema'
   - id: v2-5-0-function-oci-reference
     resource: 'https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L307-L317'
     title: 'v2.5.0 step rule: exactly one of functionRef or function'
@@ -71,6 +74,11 @@ Crossplane v2.5.0 adds an optional, Alpha `spec.deletionPolicy` with the values
 with `--enable-function-controlled-deletion`; see
 [Composition deletion policy](composite-resource-deletion-policy.md).[^v2-5-0-deletion-policy]
 
+It also adds `spec.unusedRevisionHistoryLimit` (default `1`, `0` keeps every
+revision), which an Alpha garbage collector uses to delete old unused
+CompositionRevisions; see
+[CompositionRevision garbage collection](composition-revision-garbage-collection.md).[^v2-5-0-unused-revision-history-limit]
+
 # Behavior
 
 Functions run in declared order, each receiving the preceding result. `compositeTypeRef` restricts which XR API version and kind may use the Composition.[^function-ordering-and-xr-compatibility] Its values must exactly match the XR GVK: the XRD group and referenceable version form `apiVersion`, and `spec.names.kind` supplies `kind`.[^typereference-fields-and-constructor][^xrd-referenceable-gvk-derivation][^composition-compatibility-filter-compares-the-reconciled-xr-gvk]
@@ -110,3 +118,4 @@ Legacy connection-secret workflows are outside this foundational scope.
 [^xrd-referenceable-gvk-derivation]: [XRD referenceable GVK derivation](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/apis/apiextensions/v2/xrd_types.go#L287-L298)
 [^composition-compatibility-filter-compares-the-reconciled-xr-gvk]: [Composition compatibility filter compares the reconciled XR GVK](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/internal/controller/apiextensions/composite/api.go#L267-L280)
 [^v2-5-0-function-oci-reference]: [v2.5.0 step rule: exactly one of functionRef or function](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L307-L317)
+[^v2-5-0-unused-revision-history-limit]: [v2.5.0 Composition unusedRevisionHistoryLimit schema](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L322-L333)

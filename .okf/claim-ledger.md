@@ -5,6 +5,22 @@ title: Crossplane catalog claim ledger
 
 # Scope
 
+## Crossplane v2.5.0 CompositionRevision garbage collection
+
+Selected update candidate `crossplane-core@v2.5.0:F03`, on the v2.5.0 / docs v2.5
+locks set by F01. Research timestamp 2026-12-04. Documentation inconsistency
+recorded: one sentence of the v2.5 page says `revisionHistoryLimit`; the served
+field is `unusedRevisionHistoryLimit`. The one-pager (Draft) is historical
+context only. The in-use check also reads legacy XRs; no legacy workflow is
+described.
+
+| Concept | Exact claim | Class | Source role | Confidence | Feature state / evidence |
+|---|---|---|---|---|---|
+| core/composition-revision-garbage-collection | `unusedRevisionHistoryLimit` is an int ≥0, default 1; 0 keeps all; changing it creates no revision. | API | primary and official-docs | corroborated | field always served; [crd](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L322-L333), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/composition-revisions.md#L278-L339) |
+| core/composition-revision-garbage-collection | The collector only runs with Alpha `--enable-composition-revision-gc`, on each Composition reconcile. | behavior | primary and official-docs | corroborated | Alpha; [flag](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cmd/crossplane/core/core.go#L143), [wiring](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/controller/apiextensions/composition/reconciler.go#L79-L83), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/composition-revisions.md#L278-L339) |
+| core/composition-revision-garbage-collection | Latest, referenced, and newest selector-matching (XR or XRD default) revisions are never deleted and do not count; the oldest unused beyond the limit are deleted; nothing is deleted when usage cannot be determined. | behavior | primary and official-docs | corroborated | Alpha; [gc](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/controller/apiextensions/composition/gc.go#L82-L146), [in-use](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/controller/apiextensions/composition/gc.go#L148-L220), [e2e](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/test/e2e/apiextensions_compositions_test.go#L592-L594) |
+| core/composition-revision-garbage-collection | Existing Compositions get the default limit 1 after upgrade; set a larger limit before enabling. | documented guidance | official-docs | direct | Alpha; [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/composition-revisions.md#L278-L339) |
+
 ## Crossplane v2.5.0 pipeline function OCI references
 
 Selected update candidate `crossplane-core@v2.5.0:F02`, on the v2.5.0 / docs v2.5
