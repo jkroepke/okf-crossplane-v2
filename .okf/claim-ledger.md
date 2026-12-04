@@ -5,6 +5,22 @@ title: Crossplane catalog claim ledger
 
 # Scope
 
+## Crossplane v2.5.0 optional function credentials
+
+Selected update candidate `crossplane-core@v2.5.0:F04`, on the v2.5.0 / docs v2.5
+locks set by F01. Research timestamp 2026-12-04. No feature flag; the docs
+"Crossplane v2.5 and later" note is treated as a release boundary, not a
+maturity label, so the field is Stable by repository default under the
+non-deprecated v1 Composition API. Operation steps have no `resolvePolicy`.
+
+| Concept | Exact claim | Class | Source role | Confidence | Feature state / evidence |
+|---|---|---|---|---|---|
+| functions/composition-function-credentials | Step credentials have `name`, `source` (`None`/`Secret`), `secretRef` required for Secret; Secret data is sent under the credential name. | API / documented guidance | primary and official-docs | corroborated | Stable by repository default; [crd](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L124-L192), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/compositions.md#L944-L977) |
+| functions/composition-function-credentials | `resolvePolicy` is `Required` (default) or `Optional`. | API | primary and official-docs | corroborated | Stable by repository default; [types](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/apis/apiextensions/v1/composition_common.go#L152-L197), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/compositions.md#L978-L1009) |
+| functions/composition-function-credentials | With `Optional`, a missing Secret skips the credential and records a Normal event on the XR; other errors and a missing key fail the step. | behavior | primary and official-docs | corroborated | Stable by repository default; [composer](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/controller/apiextensions/composite/composition_functions.go#L393-L416), [crd](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L124-L192) |
+| functions/composition-function-credentials | A later-created Secret is passed on the next reconcile. | behavior | official-docs and primary | corroborated | Stable by repository default; [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/compositions.md#L978-L1009), [e2e](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/test/e2e/apiextensions_compositions_test.go#L445-L448) |
+| functions/composition-function-credentials | Operation steps have credentials but no `resolvePolicy` at v2.5.0. | API | primary | direct | Alpha (Operations); [crd](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/ops.crossplane.io_operations.yaml#L78-L117) |
+
 ## Crossplane v2.5.0 CompositionRevision garbage collection
 
 Selected update candidate `crossplane-core@v2.5.0:F03`, on the v2.5.0 / docs v2.5
