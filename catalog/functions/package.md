@@ -4,8 +4,11 @@ title: Function package
 description: The shared cluster-scoped package API used to install composition-capable and operation-capable functions.
 resource: https://docs.crossplane.io/v2.3/packages/functions/
 tags: [crossplane, function-package, beta]
-generated: { by: "process:okf-v0.2-migration", at: "2026-08-20T06:45:13Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-04T13:00:00Z" }
 sources:
+  - id: v2-5-0-external-revisions
+    resource: 'https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/apis/pkg/v1/function_types.go#L60-L72'
+    title: 'v2.5.0 Function status.externalRevisionRefs'
   - id: function-identity-and-served-versions
     resource: 'https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/pkg.crossplane.io_functions.yaml#L7-L41'
     title: 'Function identity and served versions'
@@ -40,7 +43,7 @@ source_paths:
 
 `Function` is a cluster-scoped `pkg.crossplane.io` package API. Crossplane v2.3.3 serves `v1` as storage and also serves `v1beta1`; under this catalog's served-version ceiling, the API is **Beta**.[^function-identity-and-served-versions][^served-storage-flags]
 
-Create a `Function` whose required `spec.package` is a fully qualified OCI image with a tag or digest. Composition and Operation pipeline steps then reference the installed object's name.[^package-field-and-validation][^documented-installation]
+Create a `Function` whose required `spec.package` is a fully qualified OCI image with a tag or digest. Composition and Operation pipeline steps then reference the installed object's name.[^package-field-and-validation][^documented-installation] Since v2.5.0, `spec.package` may be empty when Crossplane manages a Function's revisions outside the package manager for steps that use an Alpha [OCI digest reference](pipeline-function-oci-references.md); `status.externalRevisionRefs` lists those revisions, and several of them can be active at once.[^v2-5-0-external-revisions]
 
 # Schema
 
@@ -62,3 +65,4 @@ package metadata and the Operations documentation instead of treating that descr
 [^printer-columns]: [Printer columns](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/pkg.crossplane.io_functions.yaml#L20-L32) and [status](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/pkg.crossplane.io_functions.yaml#L171-L180)
 [^status]: [status](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/pkg.crossplane.io_functions.yaml#L171-L180)
 [^operation-steps-reference-function-objects]: [Operation steps reference Function objects](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/ops.crossplane.io_operations.yaml#L68-L233)
+[^v2-5-0-external-revisions]: [v2.5.0 Function status.externalRevisionRefs](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/apis/pkg/v1/function_types.go#L60-L72)

@@ -15,7 +15,7 @@
 * [Composition deletion policy](composite-resource-deletion-policy.md) - Alpha Background, Foreground, and Pipeline policies that control how Crossplane v2.5.0 deletes XRs, including function-ordered teardown.
 * [Composed-resource identity and replacement](composed-resource-identity-and-replacement.md) - Why changing metadata.name under an unchanged logical key does not rename or replace an existing object, and how to stage replacement.
 * [Standalone Composition manifest layout](composition-project-layout.md) - A reference layout that keeps standalone render inputs and provider setup distinct.
-* [Controlled rollout design for Composition Functions](controlled-rollout-of-composition-functions-design.md) - Historical accepted proposal; selected-release source proof shows its rollout API is not current behavior.
+* [Controlled rollout design for Composition Functions](controlled-rollout-of-composition-functions-design.md) - Historical proposal, superseded at v2.5.0; its rollout API never shipped, see OCI digest references instead.
 * [Composed-resource RBAC](composed-resource-rbac.md) - Why Crossplane cannot manage every Kubernetes resource kind by default and how to grant additional access.
 * [Real-time composition reconciliation](realtime-composition-reconciliation.md) - Beta composed-resource watches, TTL requeues, and required-resource refresh boundaries.
 * [Real-time composition project history](realtime-composition-project-history.md) - Selected-release churn reports, a contained runtime fix, and the post-release GA proposal.
