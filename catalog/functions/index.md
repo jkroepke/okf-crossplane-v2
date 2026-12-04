@@ -6,6 +6,7 @@
 # Composition Functions
 
 * [Composition functions](composition-functions.md) - Continuously reconcile XRs through ordered Composition pipelines.
+* [Reference functions by OCI digest](pipeline-function-oci-references.md) - Alpha v2.5.0 pipeline steps pinned to a function package digest, for per-revision function versions and canary upgrades.
 * [Composition Functions specification](composition-function-specification.md) - Normative contract for serving, desired state, packaging, and runtime assumptions.
 
 * [function-environment-configs](function-environment-configs/index.md) - Select and merge EnvironmentConfigs into pipeline context.

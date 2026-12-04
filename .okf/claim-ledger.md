@@ -5,6 +5,28 @@ title: Crossplane catalog claim ledger
 
 # Scope
 
+## Crossplane v2.5.0 pipeline function OCI references
+
+Selected update candidate `crossplane-core@v2.5.0:F02`, on the v2.5.0 / docs v2.5
+locks set by F01. Research timestamp 2026-12-04. The v2.3.3-era design page is
+updated with its v2.5.0 status: moved to `design/defunct/` and marked
+`Superseded by [v2]`; the v2 one-pager is `Draft` and used as historical context
+only. The proposed `functionRevisionRef`/`functionRevisionSelector`/
+`activeRevisionLimit` fields are absent from the v2.5.0 CRDs (grep of
+`apiextensions.crossplane.io_compositions.yaml` and `pkg.crossplane.io_functions.yaml`).
+Feature state: explicit Alpha label and Alpha flag; the Function API keeps its
+Beta served-version ceiling, and Operations stay Alpha (`v1alpha1`).
+
+| Concept | Exact claim | Class | Source role | Confidence | Feature state / evidence |
+|---|---|---|---|---|---|
+| functions/pipeline-function-oci-references | A step's `function` is a ≤512-char OCI reference pinned by digest; exactly one of `functionRef`/`function` per step; pipelines may mix. | API | primary and official-docs | corroborated | Alpha; [crd](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L193-L214), [rule](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L307-L317), [op](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/apis/ops/v1alpha1/operation_types.go#L61-L78), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/composition-revisions.md#L126-L182) |
+| functions/pipeline-function-oci-references | Needs Alpha `--enable-pipeline-oci-references`. | API | primary and official-docs | corroborated | Alpha; [flag](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cmd/crossplane/core/core.go#L142), [features](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/features/features.go#L57-L61) |
+| functions/pipeline-function-oci-references | CompositionRevisions validate steps (InvalidPipeline) and ensure a FunctionRevision and parent Function per referenced package; same digest shares a revision; digests run side by side. | behavior | primary and official-docs | corroborated | Alpha; [reconciler](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/controller/apiextensions/revision/reconciler.go#L257-L300), [cond](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/apis/apiextensions/v1/conditions.go#L129-L131), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/composition-revisions.md#L126-L182), [e2e](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/test/e2e/apiextensions_composition_functions_test.go#L54) |
+| functions/pipeline-function-oci-references | External revisions are owned by referencing CompositionRevisions/Operations, listed in `status.externalRevisionRefs`, may coexist with `spec.package`, and are GC'd with the last owner. | API / behavior | primary and official-docs | corroborated | Alpha capability on Beta Function API; [types](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/apis/pkg/v1/function_types.go#L60-L72), [crd](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/pkg.crossplane.io_functions.yaml#L86-L99), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/packages/functions.md#L73-L150) |
+| functions/pipeline-function-oci-references | Operations install the function first and retry, not counted toward the failure limit, until OCI-referenced functions are ready. | behavior | official-docs and primary | corroborated | Alpha; [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/operations/operation.md#L263-L315), [e2e](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/test/e2e/ops_operations_test.go#L417) |
+| functions/pipeline-function-oci-references | Canary upgrades combine a digest change with CompositionRevision labels and selectors. | documented guidance | official-docs | direct | Alpha; [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/composition-revisions.md#L184-L276) |
+| core/controlled-rollout-of-composition-functions-design | At v2.5.0 the v1 one-pager is Superseded by v2 (Draft); its proposed fields never shipped. | historical context | historical-design and primary | corroborated | n/a; [defunct](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/design/defunct/one-pager-controlled-rollout-of-composition-functions.md#L1-L5), [v2](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/design/one-pager-controlled-rollout-of-composition-functions-v2.md#L1-L5), [crd](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L193-L214) |
+
 ## Crossplane v2.5.0 Composition deletion policy
 
 Selected update candidate `crossplane-core@v2.5.0:F01`. Advanced the `crossplane`

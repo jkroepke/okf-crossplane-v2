@@ -6,6 +6,9 @@ resource: https://github.com/crossplane/crossplane
 tags: [crossplane, core, composition, functions]
 generated: { by: "process:okf-v0.2-migration", at: "2026-08-20T06:45:13Z" }
 sources:
+  - id: v2-5-0-function-oci-reference
+    resource: 'https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L307-L317'
+    title: 'v2.5.0 step rule: exactly one of functionRef or function'
   - id: composition-crd-identity-and-version
     resource: 'https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L7-L32'
     title: 'Composition CRD identity and version'
@@ -61,7 +64,7 @@ feature_state: Stable by repository default
 # Schema
 
 When `spec` is present, `spec.compositeTypeRef` is required and immutable, and requires an `apiVersion` and `kind`.[^composite-type-reference] The root schema does not itself mark `spec` required. Mode defaults to—and currently permits only—`Pipeline`; Pipeline mode requires a pipeline.[^composition-mode-and-validation] A pipeline
-has 1–99 uniquely named steps, each requiring `step` and `functionRef`.[^pipeline-step-requirements] A step may contain arbitrary embedded Kubernetes input and resource or schema requirements.[^step-input-and-requirements]
+has 1–99 uniquely named steps, each requiring `step` and `functionRef`.[^pipeline-step-requirements] Since v2.5.0 a step sets exactly one of `functionRef` and an Alpha `function` OCI digest reference; see [Reference functions by OCI digest in pipelines](../functions/pipeline-function-oci-references.md).[^v2-5-0-function-oci-reference] A step may contain arbitrary embedded Kubernetes input and resource or schema requirements.[^step-input-and-requirements]
 
 Crossplane v2.5.0 adds an optional, Alpha `spec.deletionPolicy` with the values
 `Background`, `Foreground`, and `Pipeline`. It is ignored unless Crossplane runs
@@ -106,3 +109,4 @@ Legacy connection-secret workflows are outside this foundational scope.
 [^typereference-fields-and-constructor]: [TypeReference fields and constructor](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/apis/apiextensions/v1/composition_common.go#L44-L55)
 [^xrd-referenceable-gvk-derivation]: [XRD referenceable GVK derivation](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/apis/apiextensions/v2/xrd_types.go#L287-L298)
 [^composition-compatibility-filter-compares-the-reconciled-xr-gvk]: [Composition compatibility filter compares the reconciled XR GVK](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/internal/controller/apiextensions/composite/api.go#L267-L280)
+[^v2-5-0-function-oci-reference]: [v2.5.0 step rule: exactly one of functionRef or function](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L307-L317)
