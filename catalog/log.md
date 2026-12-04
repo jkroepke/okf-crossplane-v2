@@ -1,6 +1,7 @@
 # Catalog Update Log
 
 ## 2026-12-04
+* **Creation**: Added composition function credentials, including `resolvePolicy: Optional` from Crossplane v2.5.0, which runs a step without a credential whose Secret does not exist yet.
 * **Creation**: Added CompositionRevision garbage collection with `unusedRevisionHistoryLimit`, Alpha in Crossplane v2.5.0, and linked it from the Composition and XRD revision-policy sections.
 * **Creation**: Added Alpha OCI digest references for Composition and Operation pipeline steps in Crossplane v2.5.0, with external FunctionRevisions and canary function upgrades, and updated the Composition, Function package, composition and operation function pages and the superseded controlled-rollout design page.
 * **Creation**: Added the Alpha Composition deletion policy of Crossplane v2.5.0 (`Background`, `Foreground`, `Pipeline`), including function-ordered teardown, and noted it on the Composition, composite resource model and composition functions pages.

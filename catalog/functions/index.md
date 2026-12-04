@@ -6,6 +6,7 @@
 # Composition Functions
 
 * [Composition functions](composition-functions.md) - Continuously reconcile XRs through ordered Composition pipelines.
+* [Composition function credentials](composition-function-credentials.md) - Pass Secret data to a function, with v2.5.0 `resolvePolicy: Optional` for Secrets that may not exist yet.
 * [Reference functions by OCI digest](pipeline-function-oci-references.md) - Alpha v2.5.0 pipeline steps pinned to a function package digest, for per-revision function versions and canary upgrades.
 * [Composition Functions specification](composition-function-specification.md) - Normative contract for serving, desired state, packaging, and runtime assumptions.
 
