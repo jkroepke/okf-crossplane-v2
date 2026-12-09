@@ -4,8 +4,11 @@ title: Managed resource references and ProviderConfig
 description: Provider-generated cross-resource references, typed provider configuration selection, usage tracking, and connection detail publication.
 resource: https://docs.crossplane.io/v2.3/managed-resources/managed-resources/
 tags: [crossplane, core, managed-resources, references, providerconfig]
-generated: { by: "process:okf-v0.2-migration", at: "2026-08-20T06:45:13Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-04T14:30:00Z" }
 sources:
+  - id: v2-5-0-pcu-finalizer
+    resource: 'https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/resource/providerconfig.go#L52-L54'
+    title: 'crossplane-runtime v2.5.0 ProviderConfigUsage finalizer'
   - id: documented-references-and-selectors
     resource: 'https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/managed-resources/managed-resources.md#L80-L183'
     title: 'Documented references and selectors'
@@ -106,7 +109,7 @@ relying on them operationally.[^generated-reference-resolution-and-field-owner][
 Modern MRs carry a typed `providerConfigRef` with name and kind. ProviderConfig selects configuration and credentials, but authentication fields and Secret layouts are provider-specific.[^typed-providerconfig-reference-contract]
 
 Usage tracking applies a ProviderConfigUsage keyed to the MR and typed configuration before attempting to use the configuration, so references remain tracked even when configuration is
-invalid.[^providerconfig-usage-tracking] Core supplies reusable usage contracts but Providers define the served ProviderConfig and usage CRDs.
+invalid.[^providerconfig-usage-tracking] Core supplies reusable usage contracts but Providers define the served ProviderConfig and usage CRDs. With crossplane-runtime v2.5.0 or later, the managed reconciler by default also puts a finalizer on the usage until its MR finishes deleting the external resource, so the ProviderConfig stays available during teardown; see [ProviderConfig deletion protection](../sdk/provider-development/provider-config-deletion-protection.md).[^v2-5-0-pcu-finalizer]
 
 The v2.3 docs conflict internally about the omitted-reference default. The released namespaced common type is authoritative: it defaults to
 `ClusterProviderConfig/default`.[^namespaced-common-spec-defaults]
@@ -182,3 +185,4 @@ implementation evidence; see [provider connection-detail source retrieval](../pr
 [^xr-custom-api-and-composition-responsibility-split]: [XR custom-API and Composition responsibility split](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/composite-resources.md#L7-L35)
 [^function-patch-and-transform-managed-resource-base]: [Function Patch and Transform managed-resource base](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/guides/function-patch-and-transform.md#L92-L144)
 [^managed-resource-providerconfig-selection]: [Managed-resource ProviderConfig selection](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/managed-resources/managed-resources.md#L358-L405)
+[^v2-5-0-pcu-finalizer]: [crossplane-runtime v2.5.0 ProviderConfigUsage finalizer](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/resource/providerconfig.go#L52-L54)

@@ -4,8 +4,11 @@ title: Managed reconciler and typed external-client lifecycle
 description: Implement a hand-written provider controller with crossplane-runtime's managed reconciler and typed external connector contract.
 resource: https://github.com/crossplane/crossplane-runtime/tree/fcf6aaa11ef4b56b9a8b1b91a446e0f6b8fc2827/pkg/reconciler/managed
 tags: [crossplane, provider-development, sdk, reconciler, controller]
-generated: { by: "process:crossplane-okf-generation", at: "2026-08-20T23:09:30Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-04T14:30:00Z" }
 sources:
+  - id: v2-5-0-protect-after-connect
+    resource: 'https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/reconciler/managed/reconciler.go#L1271-L1285'
+    title: 'crossplane-runtime v2.5.0 usage protection after Connect'
   - id: connector-contract
     resource: 'https://github.com/crossplane/crossplane-runtime/blob/fcf6aaa11ef4b56b9a8b1b91a446e0f6b8fc2827/pkg/reconciler/managed/reconciler.go#L274-L371'
     title: Typed connector and function adapter contracts
@@ -77,6 +80,12 @@ reconciler defers disconnect and uses the observation result to choose the
 next lifecycle action. Connection and observation failures produce warning
 events, mark reconcile-error conditions, and trigger a status-update attempt.[^reconciliation-order]
 
+From crossplane-runtime v2.5.0, the reconciler adds a ProviderConfigUsage
+finalizer right after Connect and removes it after the managed resource
+finalizer during deletion; `managed.WithProviderConfigUsageCleaner` configures
+or disables this. See
+[ProviderConfig deletion protection](provider-config-deletion-protection.md).[^v2-5-0-protect-after-connect]
+
 # External-client contract
 
 The typed client methods are designed to be non-blocking and idempotent:[^external-client-contract]
@@ -139,3 +148,4 @@ type that enters this reconciler must satisfy the
 [^runtime-resource-fakes]: [Runtime managed-resource test fakes](https://github.com/crossplane/crossplane-runtime/blob/fcf6aaa11ef4b56b9a8b1b91a446e0f6b8fc2827/pkg/resource/fake/mocks.go#L343-L425)
 [^runtime-mock-client]: [Configurable controller-runtime mock client](https://github.com/crossplane/crossplane-runtime/blob/fcf6aaa11ef4b56b9a8b1b91a446e0f6b8fc2827/pkg/test/fake.go#L270-L318)
 [^template-empty-observe-tests]: [Template Observe test scaffold](https://github.com/crossplane/provider-template/blob/a74b386da0ec848036e16ff0a207c5a16bc9827f/internal/controller/mytype/mytype_test.go#L39-L75)
+[^v2-5-0-protect-after-connect]: [crossplane-runtime v2.5.0 usage protection after Connect](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/reconciler/managed/reconciler.go#L1271-L1285)

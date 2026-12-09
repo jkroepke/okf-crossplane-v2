@@ -5,6 +5,27 @@ title: Crossplane catalog claim ledger
 
 # Scope
 
+## crossplane-runtime v2.5.0 ProviderConfig deletion protection
+
+Selected update candidate `crossplane-runtime@v2.5.0:F01`. Advanced the
+`crossplane-runtime` lock from v2.4.0 to v2.5.0
+(`b078241b560079ff73f0ba66609199b7c83267a7`), the highest stable tag, and kept
+v2.4.0 as `crossplane-runtime-v2.4.0` for the existing CRD-cache concept.
+Commits 34d7896, 0fa133e and 0d4f5d6 (PR #1113) are ancestors of v2.5.0 (git
+ancestry; GitHub API unavailable, research timestamp 2026-12-04). No lifecycle
+label: `Not stated by selected sources`. The Crossplane v2.5.0 one-pager
+(Draft) is historical context only. The provider-template snapshot still pins
+runtime v2.3.3, recorded as a limitation. Legacy cluster-scoped managed
+resources get the legacy tracker; no legacy workflow is described.
+
+| Concept | Exact claim | Class | Source role | Confidence | Feature state / evidence |
+|---|---|---|---|---|---|
+| sdk/provider-development/provider-config-deletion-protection | The managed reconciler adds `finalizer.providerconfigusage.crossplane.io` to the MR's usage after Connect. | behavior | primary | direct | Not stated; [const](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/resource/providerconfig.go#L52-L54), [protect](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/reconciler/managed/reconciler.go#L1271-L1285), [tracker](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/resource/providerconfig.go#L290-L332) |
+| sdk/provider-development/provider-config-deletion-protection | On deletion it removes the MR finalizer, then the usage finalizer. | behavior | primary | direct | Not stated; [untrack](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/reconciler/managed/reconciler.go#L1408-L1434) |
+| sdk/provider-development/provider-config-deletion-protection | The ProviderConfig reconciler blocks while usages count, and releases a terminating protected usage whose owner is gone, recreated, or finished teardown (only GC finalizers left), reading the owner from the API server. | behavior | primary | direct | Not stated; [block](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/reconciler/providerconfig/reconciler.go#L200-L247), [release](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/reconciler/providerconfig/reconciler.go#L303-L359), [meta](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/meta/meta.go#L206-L221) |
+| sdk/provider-development/provider-config-deletion-protection | Usages without a controller reference are released and deleted. | behavior | primary | direct | Not stated; [orphans](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/reconciler/providerconfig/reconciler.go#L274-L301) |
+| sdk/provider-development/provider-config-deletion-protection | Default cleaner derives from MR scope and the single registered usage kind; none or several gives a no-op; `WithProviderConfigUsageCleaner` overrides; the no-op cleaner disables protection. | API | primary | direct | Not stated; [default](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/reconciler/managed/reconciler.go#L627-L689), [option](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/reconciler/managed/reconciler.go#L866-L884), [cleaner](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/resource/providerconfig.go#L167-L212) |
+
 ## Crossplane v2.5.0 optional function credentials
 
 Selected update candidate `crossplane-core@v2.5.0:F04`, on the v2.5.0 / docs v2.5
