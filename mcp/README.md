@@ -9,6 +9,21 @@ together with its immutable repository, ref, and source path.
 It is intentionally not a distributable Python package: the server retains its
 small, flat module layout and is deployed by the repository's container image.
 
+## Response budgets
+
+`catalog_tools.py` provides `crossplane_search` and `crossplane_read`. It
+splits each concept at its level-one and level-two headings, ranks the sections
+with BM25, and returns one section at a time without footnote definitions
+unless the caller asks for sources. The index is built in memory from the
+DuckDB catalog on first use; it needs no extension and no model.
+
+`definition_budget.py` keeps `provider_crd_get_definition` below
+`CRD_DEFINITION_MAX_CHARS` (default: 24000; `0` disables the limit).
+
+`MCP_DISABLED_TOOLS` lists the upstream `okf-mcp` tools that are not
+advertised. `OKF_CONTEXT_DEFAULT_MAX_TOKENS` (default: 2000) sets the default
+budget of `okf_context`.
+
 ## GitHub authentication
 
 Set `GITHUB_TOKEN` to authenticate GitHub API and raw-source requests. This is

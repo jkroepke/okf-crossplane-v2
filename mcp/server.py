@@ -14,6 +14,7 @@ from okf_mcp import server as upstream
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
+from catalog_tools import DEFAULT_READ_TOKENS, DEFAULT_SEARCH_LIMIT, CatalogTools
 from fetch_cache import FetchCache
 from git_source import GitSourceCache
 from github_source import GitHubSourceClient
@@ -109,6 +110,8 @@ provider_crds = ProviderCRDTools(
     cache=fetch_cache,
     token=os.environ.get("GITHUB_TOKEN"),
     source_cache=git_source_cache,
+    # About 6,000 tokens. Set to 0 to always return the complete definition.
+    max_definition_chars=int(os.environ.get("CRD_DEFINITION_MAX_CHARS", "24000")),
 )
 
 if not db_path.is_file():
@@ -117,19 +120,113 @@ if not db_path.is_file():
 upstream.reg.add(bundle_name, str(db_path))
 
 mcp = upstream.mcp
-mcp.settings.host = os.environ.get("MCP_HOST", "0.0.0.0")
-mcp.settings.port = int(os.environ.get("MCP_PORT", "8000"))
-mcp.settings.streamable_http_path = os.environ.get("MCP_PATH", "/mcp")
-mcp.settings.json_response = env_bool("MCP_JSON_RESPONSE", True)
-mcp.settings.stateless_http = env_bool("MCP_STATELESS_HTTP", True)
 
+# Maintenance and analysis tools from okf-mcp that an answering agent does not
+# need. Each advertised tool costs every client about 150 tokens of context
+# before the first question. ``okf_diff`` and ``okf_refresh`` also always fail
+# here, because the server loads a static catalog. Set MCP_DISABLED_TOOLS to an
+# empty string to advertise all of them.
+DEFAULT_DISABLED_TOOLS = (
+    "okf_computations,okf_trust,okf_impact,okf_sql,okf_diff,okf_refresh,okf_doctor"
+)
+disabled_tools = (
+    env_csv("MCP_DISABLED_TOOLS")
+    if "MCP_DISABLED_TOOLS" in os.environ
+    else DEFAULT_DISABLED_TOOLS.split(",")
+)
+for disabled_tool in disabled_tools:
+    mcp.remove_tool(disabled_tool)
+
+context_default_max_tokens = env_positive_int("OKF_CONTEXT_DEFAULT_MAX_TOKENS", 2000)
+
+
+def load_catalog_rows() -> list[dict[str, Any]]:
+    with upstream.reg.lock:
+        cursor = upstream.reg.get(bundle_name).con.execute(
+            "SELECT path, type, title, description, tags, frontmatter, body "
+            "FROM okf_concept WHERE reserved = FALSE ORDER BY path"
+        )
+        columns = [column[0] for column in cursor.description]
+        return [dict(zip(columns, row, strict=True)) for row in cursor.fetchall()]
+
+
+catalog = CatalogTools(load_catalog_rows)
+# The MCP SDK 2.x takes the HTTP transport options as arguments of ``run``;
+# they are no longer fields of ``mcp.settings``.
+mcp_path = os.environ.get("MCP_PATH", "/mcp")
 allowed_hosts = env_csv("MCP_ALLOWED_HOSTS")
 allowed_origins = env_csv("MCP_ALLOWED_ORIGINS")
-mcp.settings.transport_security = TransportSecuritySettings(
-    enable_dns_rebinding_protection=bool(allowed_hosts),
-    allowed_hosts=allowed_hosts,
-    allowed_origins=allowed_origins,
-)
+transport_options: dict[str, Any] = {
+    "host": os.environ.get("MCP_HOST", "0.0.0.0"),
+    "port": int(os.environ.get("MCP_PORT", "8000")),
+    "streamable_http_path": mcp_path,
+    "json_response": env_bool("MCP_JSON_RESPONSE", True),
+    "stateless_http": env_bool("MCP_STATELESS_HTTP", True),
+    "transport_security": TransportSecuritySettings(
+        enable_dns_rebinding_protection=bool(allowed_hosts),
+        allowed_hosts=allowed_hosts,
+        allowed_origins=allowed_origins,
+    ),
+}
+
+
+@mcp.tool(structured_output=False)
+def crossplane_search(query: str, limit: int = DEFAULT_SEARCH_LIMIT) -> str:
+    """Find the catalog sections that best answer a Crossplane v2 question.
+
+    Pass a question or keywords. Returns up to ``limit`` ranked sections, each
+    as a ``path#section`` reference with a one-line excerpt, in about 500
+    tokens. Read a result with ``crossplane_read``.
+    """
+    return catalog.search(query, limit)
+
+
+@mcp.tool(structured_output=False)
+def crossplane_read(
+    ref: str,
+    max_tokens: int = DEFAULT_READ_TOKENS,
+    include_sources: bool = False,
+) -> str:
+    """Read one catalog concept or one of its sections as Markdown.
+
+    ``ref`` is a ``path#section`` reference from ``crossplane_search``, or a
+    concept path to read from the top. The answer stays within ``max_tokens``
+    and lists the sections it left out. Set ``include_sources`` to add the
+    commit-pinned source links behind each claim.
+    """
+    return catalog.read(ref, max_tokens, include_sources)
+
+
+if "okf_context" not in disabled_tools:
+    mcp.remove_tool("okf_context")
+
+    @mcp.tool()
+    def okf_context(
+        start: str | None = None,
+        depth: int = 1,
+        max_tokens: int = context_default_max_tokens,
+        bundle: str | None = None,
+        rank: str = "ppr",
+        query: str | None = None,
+    ) -> dict[str, Any]:
+        """Pack several whole concepts about one topic into one Markdown blob.
+
+        Pass ``query`` (a question) or ``start`` (a concept path or name). The
+        catalog index and the most relevant concepts fill ``max_tokens``. This
+        is the largest answer the server gives; for one fact, use
+        ``crossplane_search`` and ``crossplane_read``.
+        """
+        with upstream.reg.lock:
+            result = upstream.R.context(
+                upstream.reg, start, depth, max_tokens, bundle, rank, query
+            )
+        # The omitted and seed lists add about 1,300 tokens that the caller
+        # did not budget for.
+        return {
+            "text": result["text"],
+            "included": result["included"],
+            "est_tokens": result["est_tokens"],
+        }
 
 
 @mcp.tool()
@@ -173,7 +270,9 @@ async def provider_crd_get_definition(
 
     ``crd_name`` accepts Kind, group/Kind, group/version/Kind, or a YAML fragment
     containing apiVersion and kind. Optionally select a subtree with a dotted
-    path such as ``.spec`` or ``.spec.versions[0]``.
+    path such as ``.spec`` or ``.spec.versions[0]``. A definition larger than
+    the response budget is returned without field descriptions and with deep
+    objects collapsed; ``definition_reduced`` then says what to select next.
     """
     return await run_blocking(
         provider_crds.get_definition, provider_name, provider_version, crd_name, path
@@ -221,10 +320,10 @@ async def healthz(_: Request) -> JSONResponse:
         {
             "status": "ok",
             "bundle": bundle_name,
-            "mcp_path": mcp.settings.streamable_http_path,
+            "mcp_path": mcp_path,
         }
     )
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    mcp.run(transport="streamable-http", **transport_options)

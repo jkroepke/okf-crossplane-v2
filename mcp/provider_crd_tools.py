@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 
 import yaml
 
+from definition_budget import fit_definition
 from fetch_cache import IMMUTABLE_SOURCE_TTL_SECONDS, FetchCache
 from git_source import GitSourceCache
 
@@ -63,7 +64,9 @@ class ProviderCRDTools:
         cache: FetchCache | None = None,
         token: str | None = None,
         source_cache: GitSourceCache | None = None,
+        max_definition_chars: int = 0,
     ) -> None:
+        self.max_definition_chars = max_definition_chars
         self.source_catalog = source_catalog
         self.github_raw_url = github_raw_url.rstrip("/")
         self.timeout = timeout
@@ -143,15 +146,21 @@ class ProviderCRDTools:
         result = self.source_catalog.get_definitions(
             provider, f"{resource['group']}/{resource['kind']}", version, path
         )
+        definition = result.get("definition")
+        note = None
+        if isinstance(definition, str):
+            definition, note = fit_definition(definition, self.max_definition_chars)
         output = {
             "provider_name": provider,
             "provider_version": version,
             "crd": resource,
             "definition_format": result.get("definition_format", "yaml"),
-            "definition": result.get("definition"),
+            "definition": definition,
         }
         if path:
             output["definition_path"] = path
+        if note:
+            output["definition_reduced"] = note
         return output
 
     def get_examples(

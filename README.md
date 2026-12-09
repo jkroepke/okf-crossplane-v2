@@ -62,13 +62,22 @@ The catalog is refreshed at container startup. If fetching or ingestion fails an
 
 The MCP tools are read-only, but the public endpoint has no application-level authentication. Apply request limits and access controls at the reverse proxy when required.
 
+### Catalog tools for small context windows
+
+The server adds two tools that answer in sections instead of whole concepts, so an agent with a small context window can look up one fact for well under 1,000 tokens:
+
+- `crossplane_search(query, limit?)` ranks every catalog section with BM25 and returns the best `path#section` references with a one-line excerpt. It accepts a natural-language question.
+- `crossplane_read(ref, max_tokens?, include_sources?)` returns one concept or one section as Markdown within `max_tokens` (default 1,500), and lists the sections it left out. Citations are omitted unless `include_sources` is set.
+
+`okf_context` defaults to 2,000 tokens here (`OKF_CONTEXT_DEFAULT_MAX_TOKENS`) and returns only the text and the included concepts. `okf_list_bundles`, `okf_search`, `okf_get_concept`, and `okf_related` are served unchanged. The maintenance tools `okf_computations`, `okf_trust`, `okf_impact`, `okf_sql`, `okf_diff`, `okf_refresh`, and `okf_doctor` are not advertised by default; set `MCP_DISABLED_TOOLS` to a different comma-separated list, or to an empty string, to change that.
+
 ### Crossplane package tools
 
 The server adds these tools backed by OSS GitHub repositories:
 
 - `get_versions(name)` resolves an OSS provider or function repository and returns its canonical repository name, `versions.latest`, a compact list of recent stable versions, and tag counts. Pass the returned provider name to the CRD tools.
 - `provider_crd_search(provider_name, provider_version, crd_search_term)` searches CRDs in one explicit provider package version. The search term supports case-insensitive shell-style wildcards.
-- `provider_crd_get_definition(provider_name, provider_version, crd_name, path?)` returns the complete CRD definition as token-efficient YAML. Use a dotted path such as `.spec` or `.spec.versions[0]` to return only a subtree.
+- `provider_crd_get_definition(provider_name, provider_version, crd_name, path?)` returns the complete CRD definition as token-efficient YAML. Use a dotted path such as `.spec` or `.spec.versions[0]` to return only a subtree. A definition larger than `CRD_DEFINITION_MAX_CHARS` (default: 24000, `0` disables the limit) is returned without field descriptions and, if still too large, with deep objects collapsed; `definition_reduced` then names what was cut.
 - `provider_crd_get_examples(provider_name, provider_version, crd_name)` returns GitHub repository paths for generated and handwritten examples. Without an API version, it selects the latest served CRD API version, for example `examples-generated/namespaced/ec2/v1beta2/route.yaml`.
 - `provider_crd_get_terraform_docs(provider_name, provider_version, crd_name)` returns the Terraform provider repository, version, and documentation path. It reads the Crossplane provider Makefile and the generated controller mapping instead of inferring the Terraform resource name.
 
