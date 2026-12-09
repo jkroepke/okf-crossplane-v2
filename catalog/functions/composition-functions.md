@@ -6,6 +6,9 @@ resource: https://docs.crossplane.io/v2.3/composition/compositions/
 tags: [crossplane, composition-functions, stable]
 generated: { by: "process:okf-v0.2-migration", at: "2026-08-20T06:45:13Z" }
 sources:
+  - id: v2-5-0-function-oci-reference
+    resource: 'https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L307-L317'
+    title: 'v2.5.0 step rule: exactly one of functionRef or function'
   - id: v2-5-0-pipeline-deletion
     resource: 'https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/compositions.md#L436-L483'
     title: 'v2.5 Delete composed resources in order'
@@ -56,7 +59,7 @@ returned by prior steps when they should remain managed.[^request-response-and-a
 
 Functions can receive bootstrap requirements or dynamically request resources. Dynamic requests may iterate up to five times and must stabilize.[^bootstrap-and-dynamic-requirements][^iteration-limit]
 
-The Composition schema permits 1–99 uniquely named steps. Each step requires `functionRef.name` and may include credentials, input, required resources, and required schemas.[^composition-pipeline-schema]
+The Composition schema permits 1–99 uniquely named steps. Each step requires `functionRef.name` (since v2.5.0, alternatively an Alpha [`function` OCI digest reference](pipeline-function-oci-references.md)[^v2-5-0-function-oci-reference]) and may include credentials, input, required resources, and required schemas.[^composition-pipeline-schema]
 
 # Relationships
 
@@ -74,3 +77,4 @@ The v2.3.3 [Composition Functions specification](composition-function-specificat
 [^bootstrap-and-dynamic-requirements]: [Bootstrap and dynamic requirements](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/compositions.md#L795-L812) and [iteration limit](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/compositions.md#L956-L969)
 [^iteration-limit]: [iteration limit](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/compositions.md#L956-L969)
 [^composition-pipeline-schema]: [Composition pipeline schema](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L100-L258)
+[^v2-5-0-function-oci-reference]: [v2.5.0 step rule: exactly one of functionRef or function](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L307-L317)

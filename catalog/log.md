@@ -1,6 +1,7 @@
 # Catalog Update Log
 
 ## 2026-12-04
+* **Creation**: Added Alpha OCI digest references for Composition and Operation pipeline steps in Crossplane v2.5.0, with external FunctionRevisions and canary function upgrades, and updated the Composition, Function package, composition and operation function pages and the superseded controlled-rollout design page.
 * **Creation**: Added the Alpha Composition deletion policy of Crossplane v2.5.0 (`Background`, `Foreground`, `Pipeline`), including function-ordered teardown, and noted it on the Composition, composite resource model and composition functions pages.
 
 ## 2026-11-22
