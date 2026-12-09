@@ -12,6 +12,7 @@
 * [XRD scale and display](xrd-subresources-and-display.md) - Expose `/scale` and useful `kubectl get` columns from an XRD version.
 * [Tenant XR API and admission security](tenant-xr-api-security.md) - Organization-specific API-group, RBAC, namespace, and admission-policy hardening guidance.
 * [Composition](composition.md) - The current function-pipeline API for composing resources.
+* [Composition deletion policy](composite-resource-deletion-policy.md) - Alpha Background, Foreground, and Pipeline policies that control how Crossplane v2.5.0 deletes XRs, including function-ordered teardown.
 * [Composed-resource identity and replacement](composed-resource-identity-and-replacement.md) - Why changing metadata.name under an unchanged logical key does not rename or replace an existing object, and how to stage replacement.
 * [Standalone Composition manifest layout](composition-project-layout.md) - A reference layout that keeps standalone render inputs and provider setup distinct.
 * [Controlled rollout design for Composition Functions](controlled-rollout-of-composition-functions-design.md) - Historical accepted proposal; selected-release source proof shows its rollout API is not current behavior.

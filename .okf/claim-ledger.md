@@ -5,6 +5,36 @@ title: Crossplane catalog claim ledger
 
 # Scope
 
+## Crossplane v2.5.0 Composition deletion policy
+
+Selected update candidate `crossplane-core@v2.5.0:F01`. Advanced the `crossplane`
+lock from v2.4.0 to v2.5.0 (`90f0698999e9537bc59774f1d9ba541ce112ba55`), the
+highest stable tag, and `crossplane-docs` from series v2.4 to v2.5
+(`53e8e17587287469a66248252f5a718a04e2efe5`, newest commit touching
+`content/v2.5/**`). The XR status schema comes from crossplane-runtime v2.5.0
+(`b078241b560079ff73f0ba66609199b7c83267a7`), which Crossplane v2.5.0 uses.
+Research timestamp 2026-12-04; GitHub API unavailable, evidence read from
+tag-pinned clones. Conflict: the v2.5 Composition page keeps a general note that
+functions do not run on XR deletion (compositions.md L145-L148), while its
+alpha deletion section and the implementation run the pipeline under
+`Pipeline`; implementation wins and the concept records the conflict. The
+`one-pager-function-controlled-deletion.md` design (status Draft) is cited as
+historical context only. Design one-pagers in this batch are pinned at the
+v2.5.0 tag rather than `main` at research time, because the GitHub API was
+unavailable; the lock `selected_by` records this. Legacy exclusion: legacy
+cluster-scoped XRs always use `Background`; no legacy workflow is described.
+
+| Concept | Exact claim | Class | Source role | Confidence | Feature state / evidence |
+|---|---|---|---|---|---|
+| core/composite-resource-deletion-policy | Composition `spec.deletionPolicy` accepts `Background`, `Foreground`, `Pipeline`; unset means `Background`. | API | primary and official-docs | corroborated | Alpha (explicit label + Alpha flag); [crd](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L79-L101), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/compositions.md#L388-L436) |
+| core/composite-resource-deletion-policy | The field is ignored unless Crossplane runs with `--enable-function-controlled-deletion` (Alpha, default off). | API | primary and official-docs | corroborated | Alpha; [flag](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cmd/crossplane/core/core.go#L144), [features](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/features/features.go#L67-L70), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/get-started/install.md#L105-L121) |
+| core/composite-resource-deletion-policy | Foreground deletes composed resources and keeps the XR until they are gone; the pipeline does not run. | behavior | primary and official-docs | corroborated | Alpha; [dispatch](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/controller/apiextensions/composite/reconciler.go#L673-L715), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/compositions.md#L388-L436) |
+| core/composite-resource-deletion-policy | Pipeline keeps running functions; a composed resource is deleted when the pipeline stops returning it; deleting resources stay observed until gone. | behavior | primary and official-docs | corroborated | Alpha; [crd](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L79-L101), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/compositions.md#L436-L483), [e2e](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/test/e2e/apiextensions_composition_deletion_test.go#L67-L300) |
+| core/composite-resource-deletion-policy | Crossplane records the revision's policy in `status.crossplane.deletionPolicy` and uses `Background` if none is recorded. | behavior | primary and official-docs | corroborated | Alpha; [record](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/controller/apiextensions/composite/reconciler.go#L786-L812), [schema](https://github.com/crossplane/crossplane-runtime/blob/b078241b560079ff73f0ba66609199b7c83267a7/pkg/xcrd/schemas.go#L290-L308), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/composite-resources.md#L311-L382) |
+| core/composite-resource-deletion-policy | Orphan or foreground propagation bypasses the policy; foreground with a non-Background policy emits a warning event; Argo CD needs background propagation. | behavior / documented guidance | primary and official-docs | corroborated | Alpha; [dispatch](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/controller/apiextensions/composite/reconciler.go#L673-L715), [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/composite-resources.md#L311-L382) |
+| core/composite-resource-deletion-policy | A stuck XR can be released by removing the `composite.apiextensions.crossplane.io` finalizer; nested XRs use their own policy. | documented guidance | official-docs | direct | Alpha; [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/composite-resources.md#L311-L382) |
+| functions/composition-functions | Functions do not run on deletion by default, but do under the Alpha `Pipeline` policy since v2.5.0. | behavior | official-docs | direct | Alpha; [docs](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/compositions.md#L436-L483) |
+
 ## xprin v0.7.0 graceful stop
 
 Selected update candidate `xprin@v0.7.0:F05`. Uses the `xprin` v0.7.0 lock.

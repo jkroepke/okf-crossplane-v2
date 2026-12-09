@@ -6,6 +6,9 @@ resource: https://docs.crossplane.io/v2.3/composition/compositions/
 tags: [crossplane, composition-functions, stable]
 generated: { by: "process:okf-v0.2-migration", at: "2026-08-20T06:45:13Z" }
 sources:
+  - id: v2-5-0-pipeline-deletion
+    resource: 'https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/compositions.md#L436-L483'
+    title: 'v2.5 Delete composed resources in order'
   - id: composition-invocation-and-deletion-behavior
     resource: 'https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/compositions.md#L65-L78'
     title: 'Composition invocation and deletion behavior'
@@ -41,7 +44,7 @@ feature_state_basis: Stable applies to the owning Composition API; unlabelled Fu
 
 # Overview
 
-A composition function runs as a step in an ordered `Composition` pipeline whenever Crossplane reconciles a new or updated XR. Composition functions do not run during XR deletion.[^composition-invocation-and-deletion-behavior][^deletion]
+A composition function runs as a step in an ordered `Composition` pipeline whenever Crossplane reconciles a new or updated XR. By default, composition functions do not run during XR deletion.[^composition-invocation-and-deletion-behavior][^deletion] Since Crossplane v2.5.0, the Alpha `Pipeline` [deletion policy](../core/composite-resource-deletion-policy.md) keeps the pipeline running while an XR is deleted, and functions then decide when each composed resource is deleted by no longer returning it.[^v2-5-0-pipeline-deletion]
 
 The `Composition` API is served and stored as non-deprecated `apiextensions.crossplane.io/v1`. With no selected non-stable label or relevant served alpha or beta API, this role is **Stable by repository default**; `v1` 
 alone is not used as proof.[^released-composition-api]
@@ -63,6 +66,7 @@ Composition functions use the shared [Function package](package.md) and protocol
 The v2.3.3 [Composition Functions specification](composition-function-specification.md) defines normative implementation requirements, while runtime behavior remains separately evidenced.
 
 [^composition-invocation-and-deletion-behavior]: [Composition invocation and deletion behavior](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/compositions.md#L65-L78) and [deletion](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/compositions.md#L139-L148)
+[^v2-5-0-pipeline-deletion]: [v2.5 Delete composed resources in order](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/compositions.md#L436-L483)
 [^deletion]: [deletion](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/compositions.md#L139-L148)
 [^released-composition-api]: [Released Composition API](https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/apiextensions.crossplane.io_compositions.yaml#L7-L32)
 [^request-response-and-accumulated-desired-state]: [Request, response, and accumulated desired state](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/compositions.md#L601-L631) and [preservation requirement](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/compositions.md#L698-L709)

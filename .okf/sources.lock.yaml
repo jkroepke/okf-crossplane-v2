@@ -31,12 +31,12 @@ sources:
     resolved_at: 2026-07-16
   crossplane:
     repository: crossplane/crossplane
-    tag: v2.4.0
-    commit: 61fa450c0c14a75bf5632872bd4a5b6945ec5a26
-    previous_tag: v2.3.3
-    previous_commit: 09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d
-    selected_by: user-requested update-discovery checkpoint and provider-development orientation; no feature selected
-    resolved_at: 2026-09-05
+    tag: v2.5.0
+    commit: 90f0698999e9537bc59774f1d9ba541ce112ba55
+    previous_tag: v2.4.0
+    previous_commit: 61fa450c0c14a75bf5632872bd4a5b6945ec5a26
+    selected_by: user-selected okf-updates candidates crossplane-core@v2.5.0:F01-F04; also pins the v2.5.0 design one-pagers used as historical context
+    resolved_at: 2026-12-04
   crossplane-v2.4.2:
     repository: crossplane/crossplane
     tag: v2.4.2
@@ -79,10 +79,12 @@ sources:
     resolved_at: 2026-07-14
   crossplane-docs:
     repository: crossplane/docs
-    series: v2.4
-    commit: 1c17fdbf7fbadbb2399a40f86885deac0a35b867
-    selected_by: user-requested update-discovery checkpoint; no feature selected
-    resolved_at: 2026-09-05
+    series: v2.5
+    commit: 53e8e17587287469a66248252f5a718a04e2efe5
+    previous_series: v2.4
+    previous_commit: 1c17fdbf7fbadbb2399a40f86885deac0a35b867
+    selected_by: documentation series matching crossplane v2.5.0 for user-selected okf-updates candidates crossplane-core@v2.5.0:F01-F04
+    resolved_at: 2026-12-04
   crossplane-docs-v2.4:
     repository: crossplane/docs
     series: v2.4
@@ -203,6 +205,12 @@ sources:
     previous_commit: fcf6aaa11ef4b56b9a8b1b91a446e0f6b8fc2827
     selected_by: crossplane-runtime@v2.4.0:F01 CRD cache schema-stripping transform
     resolved_at: 2026-08-19
+  crossplane-runtime-v2.5.0:
+    repository: crossplane/crossplane-runtime
+    tag: v2.5.0
+    commit: b078241b560079ff73f0ba66609199b7c83267a7
+    selected_by: generated XR status.crossplane.deletionPolicy schema used by crossplane v2.5.0 (crossplane-core@v2.5.0:F01)
+    resolved_at: 2026-12-04
   crossplane-runtime-pr-788:
     repository: crossplane/crossplane-runtime
     commit: 5faceb9d8a2cf6d839ab193d91a503dd619f8f2c
