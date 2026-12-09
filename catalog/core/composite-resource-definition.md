@@ -4,8 +4,11 @@ title: CompositeResourceDefinition v2
 description: The cluster-scoped Crossplane v2 API that defines a custom composite resource type.
 resource: https://github.com/crossplane/crossplane
 tags: [crossplane, core, xrd, api, v2]
-generated: { by: "process:okf-v0.2-migration", at: "2026-08-20T06:45:13Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-04T13:30:00Z" }
 sources:
+  - id: v2-5-0-revision-gc-keeps
+    resource: 'https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/composition-revisions.md#L278-L339'
+    title: 'v2.5 Garbage collect unused revisions'
   - id: xrd-crd-identity
     resource: 'https://github.com/crossplane/crossplane/blob/09ffaea39ccaea0f80817e35b5bbd3632b4e7e0d/cluster/crds/apiextensions.crossplane.io_compositeresourcedefinitions.yaml#L7-L21'
     title: 'XRD CRD identity'
@@ -98,7 +101,7 @@ when multiple Compositions reference the same XRD.[^default-composition-guidance
 `spec.defaultCompositionUpdatePolicy` is optional, defaults to `Automatic`,
 and permits only `Automatic` or `Manual`. It is the fallback when an XR has no
 own update policy: `Automatic` follows the revision selector after a new
-CompositionRevision exists, while `Manual` retains the selected revision.[^default-update-policy-schema][^compositionrevision-policy-behavior]
+CompositionRevision exists, while `Manual` retains the selected revision.[^default-update-policy-schema][^compositionrevision-policy-behavior] Since v2.5.0 an Alpha collector can delete old unused revisions, but never one an XR references or the newest one matching an XR or XRD selector; see [CompositionRevision garbage collection](composition-revision-garbage-collection.md).[^v2-5-0-revision-gc-keeps]
 
 `spec.enforcedCompositionRef` is optional, requires a Composition `name`, and
 is immutable. When set, it replaces a different XR composition reference, so it
@@ -137,3 +140,4 @@ description and released generator establish the declared contract and mapping.
 [^enforced-composition-guidance]: [Enforced Composition guidance](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/composite-resource-definitions.md#L603-L627)
 [^xrd-scope-guidance]: [XRD scope guidance](https://github.com/crossplane/docs/blob/f1315464e35d40d25a28e4c15b6725b0e21adf91/content/v2.3/composition/composite-resource-definitions.md#L500-L530)
 [^referenceable-version-mapped-to-generated-crd-storage]: [Referenceable version mapped to generated CRD storage](https://github.com/crossplane/crossplane-runtime/blob/fcf6aaa11ef4b56b9a8b1b91a446e0f6b8fc2827/pkg/xcrd/crd.go#L158-L168)
+[^v2-5-0-revision-gc-keeps]: [v2.5 Garbage collect unused revisions](https://github.com/crossplane/docs/blob/53e8e17587287469a66248252f5a718a04e2efe5/content/v2.5/composition/composition-revisions.md#L278-L339)
