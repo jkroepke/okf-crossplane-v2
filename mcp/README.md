@@ -33,7 +33,9 @@ loaded catalog on first use and again after `okf_refresh`; it needs no
 extension and no model.
 
 `response_budget.py` keeps `provider_crd_get_definition` below
-`CRD_DEFINITION_MAX_CHARS` (default: 24000; `0` disables the limit).
+`CRD_DEFINITION_MAX_CHARS` and `provider_crd_get_terraform_docs` below
+`TERRAFORM_DOCS_MAX_CHARS` (default for both: 24000; `0` disables the limit).
+`CRD_EXAMPLES_MAX` (default: 10) limits `provider_crd_get_examples`.
 
 `MCP_DISABLED_TOOLS` lists the upstream `okf-mcp` tools that are not
 advertised. `OKF_CONTEXT_DEFAULT_MAX_TOKENS` (default: 2000) sets the default
