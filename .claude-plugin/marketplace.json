@@ -1,0 +1,14 @@
+{
+  "name": "okf-crossplane-v2",
+  "owner": {
+    "name": "Jan-Otto Kröpke",
+    "url": "https://github.com/jkroepke"
+  },
+  "plugins": [
+    {
+      "name": "okf-crossplane-v2",
+      "source": "./",
+      "description": "Curated Crossplane v2 knowledge and a local read-only MCP server"
+    }
+  ]
+}

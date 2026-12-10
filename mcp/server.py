@@ -391,4 +391,15 @@ async def healthz(_: Request) -> JSONResponse:
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http", **transport_options)
+    # ``stdio`` lets an agent start the server as a child process, as the
+    # Claude Code plugin and the Qwen Code extension do. The container serves
+    # Streamable HTTP.
+    transport = os.environ.get("MCP_TRANSPORT", "streamable-http").strip().lower()
+    if transport == "stdio":
+        mcp.run(transport="stdio")
+    elif transport == "streamable-http":
+        mcp.run(transport="streamable-http", **transport_options)
+    else:
+        raise ValueError(
+            f"MCP_TRANSPORT must be stdio or streamable-http, received {transport!r}"
+        )

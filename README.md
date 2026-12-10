@@ -11,11 +11,32 @@ The goal is to make Crossplane concepts, APIs, providers, composition functions,
 
 ## Installation
 
-> [!WARNING]
-> The public MCP server is a temporary early-access service for early adopters. Its availability is not guaranteed, and it may change or be removed without notice. It is intended to bridge the current tooling gap until the OKF ecosystem provides practical, end-user-friendly solutions that run locally. For reliable or production use, self-host the included container.
+The recommended setup installs the companion skill, the MCP server, and a copy of the catalog in one step. The MCP server runs locally over stdio, reads the catalog that was installed with it, and works offline. It needs [uv](https://docs.astral.sh/uv/getting-started/installation/) on the `PATH`; uv downloads Python 3.14 and the server dependencies on first start, which takes a few seconds.
 
-Install the companion skill and hosted OKF-aware MCP server together as a
-plugin for every detected supported agent:
+### Claude Code
+
+```shell
+claude plugin install okf-crossplane-v2 --marketplace jkroepke/okf-crossplane-v2
+```
+
+Inside a session, `/plugin install okf-crossplane-v2 --marketplace jkroepke/okf-crossplane-v2` does the same. This needs Claude Code 2.1.275 or later. On older versions, run `claude plugin marketplace add jkroepke/okf-crossplane-v2` first, then `claude plugin install okf-crossplane-v2@okf-crossplane-v2`. Run `claude plugin update okf-crossplane-v2` to get the latest catalog.
+
+### Qwen Code
+
+Qwen Code works well with small local models such as Qwen served by Ollama or LM Studio.
+
+```shell
+qwen extensions install https://github.com/jkroepke/okf-crossplane-v2
+```
+
+Select `okf-crossplane-v2` when asked. Run `qwen extensions update okf-crossplane-v2` to get the latest catalog.
+
+### Other agents: hosted MCP server
+
+> [!WARNING]
+> The public MCP server is a temporary early-access service for early adopters. Its availability is not guaranteed, and it may change or be removed without notice. For reliable or production use, use the local setup above or self-host the included container.
+
+Codex and other agents can't yet start an MCP server that ships inside a plugin, so their plugin uses the hosted server. Install the companion skill and the hosted MCP server together as a plugin for every detected supported agent:
 
 ```shell
 npx plugins add jkroepke/okf-crossplane-v2
