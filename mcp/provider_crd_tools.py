@@ -12,6 +12,7 @@ import yaml
 
 from fetch_cache import IMMUTABLE_SOURCE_TTL_SECONDS, FetchCache
 from git_source import GitSourceCache
+from response_budget import DocumentSectionNotFound, fit_definition, fit_document
 
 
 class ProviderToolError(RuntimeError):
@@ -63,7 +64,13 @@ class ProviderCRDTools:
         cache: FetchCache | None = None,
         token: str | None = None,
         source_cache: GitSourceCache | None = None,
+        max_definition_chars: int = 0,
+        max_examples: int = 0,
+        max_terraform_docs_chars: int = 0,
     ) -> None:
+        self.max_definition_chars = max_definition_chars
+        self.max_examples = max_examples
+        self.max_terraform_docs_chars = max_terraform_docs_chars
         self.source_catalog = source_catalog
         self.github_raw_url = github_raw_url.rstrip("/")
         self.timeout = timeout
@@ -143,15 +150,21 @@ class ProviderCRDTools:
         result = self.source_catalog.get_definitions(
             provider, f"{resource['group']}/{resource['kind']}", version, path
         )
+        definition = result.get("definition")
+        note = None
+        if isinstance(definition, str):
+            definition, note = fit_definition(definition, self.max_definition_chars)
         output = {
             "provider_name": provider,
             "provider_version": version,
             "crd": resource,
             "definition_format": result.get("definition_format", "yaml"),
-            "definition": result.get("definition"),
+            "definition": definition,
         }
         if path:
             output["definition_path"] = path
+        if note:
+            output["definition_reduced"] = note
         return output
 
     def get_examples(
@@ -186,12 +199,45 @@ class ProviderCRDTools:
                 f"No examples found in {source.repository}@{source.ref}. "
                 f"No example document matches {target}"
             )
-        return {
+        examples = sorted(
+            examples, key=lambda example: self._example_rank(example, resource)
+        )
+        output = {
             "provider_name": provider,
             "provider_version": version,
             "crd": resource,
             "examples": examples,
         }
+        if 0 < self.max_examples < len(examples):
+            output["examples"] = examples[: self.max_examples]
+            output["count"] = len(examples)
+            output["truncated"] = True
+        return output
+
+    @classmethod
+    def _example_rank(cls, example: dict[str, Any], resource: dict[str, Any]) -> int:
+        """Order examples by how directly their file is about the resource.
+
+        A file named after the kind in the resource's own service directory
+        comes first, then other files of that service, then files of other
+        services that only use the resource. The sort is stable, so the
+        source order is kept inside each rank.
+        """
+        path = str(example.get("path", ""))
+        try:
+            in_service = f"/{cls._resource_service(resource)}/" in f"/{path}"
+        except ProviderToolError:
+            in_service = False
+        filename = path.rsplit("/", 1)[-1]
+        named_after_kind = filename in {
+            f"{cls._kind_directory(str(resource['kind']))}{suffix}"
+            for suffix in (".yaml", ".yml")
+        }
+        if in_service and named_after_kind:
+            return 0
+        if in_service or named_after_kind:
+            return 1
+        return 2
 
     def _source_cache_examples(
         self,
@@ -321,12 +367,20 @@ class ProviderCRDTools:
         provider_name: str,
         provider_version: str,
         crd_name: str,
+        section: str | None = None,
     ) -> dict[str, Any]:
-        return self.cache.get_or_load(
+        document = self.cache.get_or_load(
             ("provider-terraform-docs", provider_name, provider_version, crd_name),
             lambda: self._get_terraform_docs(provider_name, provider_version, crd_name),
             ttl_seconds=self._source_ttl(provider_version),
         )
+        try:
+            content, notes = fit_document(
+                document["content"], self.max_terraform_docs_chars, section
+            )
+        except DocumentSectionNotFound as error:
+            raise ProviderToolError(str(error)) from error
+        return {**document, "content": content, **notes}
 
     def _get_terraform_docs(
         self,

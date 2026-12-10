@@ -6,14 +6,16 @@ readme = "README.md"
 requires-python = ">=3.14,<3.15"
 dependencies = [
   "gitpython>=3.1.24",
-  "okf-mcp==0.5.1",
+  "okf-mcp==0.6.1",
   "pyyaml>=6.0",
 ]
 
 [dependency-groups]
 dev = [
   "ruff>=0.15.0",
-  "ty>=0.0.18",
+  # Newer ty releases add strict rules that `all = "error"` below turns on;
+  # they flag about 20 existing lines. Raise this together with those fixes.
+  "ty==0.0.61",
 ]
 
 [tool.uv]
@@ -41,7 +43,7 @@ quote-style = "double"
 python-version = "3.14"
 
 [tool.ty.src]
-include = ["server.py", "fetch_cache.py", "git_source.py", "github_source.py", "provider_crd_tools.py"]
+include = ["server.py", "catalog_tools.py", "response_budget.py", "fetch_cache.py", "git_source.py", "github_source.py", "provider_crd_tools.py"]
 exclude = [".agents"]
 
 [tool.ty.rules]

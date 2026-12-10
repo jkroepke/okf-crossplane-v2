@@ -47,7 +47,7 @@ The public MCP health endpoint is available at `https://crossplane.mcp.jkroepke.
 
 ## Self-hosting the MCP server
 
-The included container fetches this repository, ingests `catalog/` into a DuckDB catalog, and serves the `okf-mcp` tools over Streamable HTTP.
+The included container loads `catalog/` from this repository as an [okf-mcp remote bundle](https://github.com/travisjakel/okf-mcp/issues/1#issuecomment-7290403153) and serves the `okf-mcp` tools over Streamable HTTP. Set `BUNDLE_URL`, `BUNDLE_REF`, and `BUNDLE_SUBDIR` to serve another Git repository, branch, or folder; `BUNDLE_URL` also accepts a local directory.
 
 ```shell
 docker compose up --build --detach
@@ -58,9 +58,18 @@ starting the container. The token is optional.
 
 The local MCP endpoint is `http://127.0.0.1:8000/mcp`. Put it behind a TLS reverse proxy for `crossplane.mcp.jkroepke.de`.
 
-The catalog is refreshed at container startup. If fetching or ingestion fails and a previous catalog exists in the volume, the server continues with that last successful catalog.
+The catalog is fetched again at container startup and cached in the `/data` volume. If the fetch fails and a cached copy exists, the server continues with that copy. To reload a running server, add `okf_refresh` to the advertised tools by removing it from `MCP_DISABLED_TOOLS`; it clones the repository on every call, so it is off by default.
 
 The MCP tools are read-only, but the public endpoint has no application-level authentication. Apply request limits and access controls at the reverse proxy when required.
+
+### Catalog tools for small context windows
+
+The server adds two tools that answer in sections instead of whole concepts, so an agent with a small context window can look up one fact for well under 1,000 tokens:
+
+- `crossplane_search(query, limit?)` ranks every catalog section with BM25 and returns the best `path#section` references with a one-line excerpt. It accepts a natural-language question.
+- `crossplane_read(ref, max_tokens?, include_sources?)` returns one concept or one section as Markdown within `max_tokens` (default 1,500), and lists the sections it left out. Citations are omitted unless `include_sources` is set.
+
+`okf_context` defaults to 2,000 tokens here (`OKF_CONTEXT_DEFAULT_MAX_TOKENS`) and returns only the text and the included concepts. `okf_list_bundles`, `okf_search`, `okf_get_concept`, and `okf_related` are served unchanged. The maintenance tools `okf_computations`, `okf_trust`, `okf_impact`, `okf_sql`, `okf_diff`, `okf_refresh`, and `okf_doctor` are not advertised by default; set `MCP_DISABLED_TOOLS` to a different comma-separated list, or to an empty string, to change that.
 
 ### Crossplane package tools
 
@@ -68,9 +77,9 @@ The server adds these tools backed by OSS GitHub repositories:
 
 - `get_versions(name)` resolves an OSS provider or function repository and returns its canonical repository name, `versions.latest`, a compact list of recent stable versions, and tag counts. Pass the returned provider name to the CRD tools.
 - `provider_crd_search(provider_name, provider_version, crd_search_term)` searches CRDs in one explicit provider package version. The search term supports case-insensitive shell-style wildcards.
-- `provider_crd_get_definition(provider_name, provider_version, crd_name, path?)` returns the complete CRD definition as token-efficient YAML. Use a dotted path such as `.spec` or `.spec.versions[0]` to return only a subtree.
-- `provider_crd_get_examples(provider_name, provider_version, crd_name)` returns GitHub repository paths for generated and handwritten examples. Without an API version, it selects the latest served CRD API version, for example `examples-generated/namespaced/ec2/v1beta2/route.yaml`.
-- `provider_crd_get_terraform_docs(provider_name, provider_version, crd_name)` returns the Terraform provider repository, version, and documentation path. It reads the Crossplane provider Makefile and the generated controller mapping instead of inferring the Terraform resource name.
+- `provider_crd_get_definition(provider_name, provider_version, crd_name, path?)` returns the complete CRD definition as token-efficient YAML. Use a dotted path such as `.spec` or `.spec.versions[0]` to return only a subtree. A definition larger than `CRD_DEFINITION_MAX_CHARS` (default: 24000, `0` disables the limit) is returned without field descriptions and, if still too large, with deep objects collapsed; `definition_reduced` then names what was cut.
+- `provider_crd_get_examples(provider_name, provider_version, crd_name)` returns GitHub repository paths for generated and handwritten examples. Without an API version, it selects the latest served CRD API version, for example `examples-generated/namespaced/ec2/v1beta2/route.yaml`. Files named after the kind come first and files of other services that only use the resource come last; at most `CRD_EXAMPLES_MAX` (default: 10, `0` disables the limit) are returned, with `count` and `truncated` set when the list was cut.
+- `provider_crd_get_terraform_docs(provider_name, provider_version, crd_name, section?)` returns the Terraform provider repository, version, documentation path, and content. It reads the Crossplane provider Makefile and the generated controller mapping instead of inferring the Terraform resource name. A page larger than `TERRAFORM_DOCS_MAX_CHARS` (default: 24000, `0` disables the limit) is cut after the sections that fit, and `content_sections` lists every section; pass a name as `section` to read it.
 
 `crd_name` accepts a Kind, `group/Kind`, `group/version/Kind`, or a YAML fragment containing `apiVersion` and `kind`.
 

@@ -86,6 +86,9 @@ class GitSourceCacheTest(unittest.TestCase):
             working = root / "working"
             source = Repo.init(working)
             source.config_writer().set_value("user", "name", "Test User").release()
+            # A developer's global signing settings must not reach the fixture.
+            source.config_writer().set_value("commit", "gpgsign", "false").release()
+            source.config_writer().set_value("tag", "gpgsign", "false").release()
             source.config_writer().set_value(
                 "user", "email", "test@example.com"
             ).release()
@@ -128,6 +131,9 @@ class GitSourceCacheTest(unittest.TestCase):
             working = root / "working"
             source = Repo.init(working)
             source.config_writer().set_value("user", "name", "Test User").release()
+            # A developer's global signing settings must not reach the fixture.
+            source.config_writer().set_value("commit", "gpgsign", "false").release()
+            source.config_writer().set_value("tag", "gpgsign", "false").release()
             source.config_writer().set_value(
                 "user", "email", "test@example.com"
             ).release()

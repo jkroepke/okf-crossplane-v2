@@ -8,7 +8,7 @@ import re
 import shutil
 import tempfile
 import time
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -155,7 +155,7 @@ class GitSourceCache:
         return self.cache_dir / "provider-sources" / owner / name / ref_digest
 
     @contextmanager
-    def _snapshot_lock(self, snapshot_path: Path) -> Iterator[None]:
+    def _snapshot_lock(self, snapshot_path: Path) -> Generator[None]:
         lock_path = snapshot_path.parent / f".{snapshot_path.name}.lock"
         lock_path.parent.mkdir(parents=True, exist_ok=True)
         with lock_path.open("a+") as lock_file:

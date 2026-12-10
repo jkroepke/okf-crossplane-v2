@@ -483,6 +483,72 @@ export TERRAFORM_DOCS_PATH ?= website/docs/r
                 self.assertEqual(result["terraform_resource_name"], terraform_name)
                 self.assertEqual(result["content"], f"# {terraform_name}\n")
 
+    def test_examples_put_the_resource_own_files_first_and_limit_the_list(
+        self,
+    ) -> None:
+        tools = FakeProviderCRDTools(FakeMarketplace())
+        tools.max_examples = 2
+        route = {"group": "ec2.aws.m.upbound.io", "kind": "Route"}
+        paths = [
+            "examples-generated/namespaced/apigatewayv2/v1beta1/api.yaml",
+            "examples-generated/namespaced/ec2/v1beta2/natgateway.yaml",
+            "examples-generated/namespaced/ec2/v1beta2/route.yaml",
+            "examples/vpc/namespaced/v1beta1/route.yaml",
+        ]
+
+        ranked = sorted(
+            paths, key=lambda path: tools._example_rank({"path": path}, route)
+        )
+
+        self.assertEqual(
+            ranked,
+            [
+                "examples-generated/namespaced/ec2/v1beta2/route.yaml",
+                "examples-generated/namespaced/ec2/v1beta2/natgateway.yaml",
+                "examples/vpc/namespaced/v1beta1/route.yaml",
+                "examples-generated/namespaced/apigatewayv2/v1beta1/api.yaml",
+            ],
+        )
+
+    def test_terraform_docs_select_one_section(self) -> None:
+        marketplace = FakeMarketplace()
+        source = "crossplane-contrib/provider-upjet-aws@v2.3.0"
+        docs = "hashicorp/terraform-provider-aws@v6.53.0"
+        tools = FakeProviderCRDTools(
+            marketplace,
+            {
+                f"{source}:Makefile": (
+                    "export TERRAFORM_PROVIDER_VERSION := 6.53.0\n"
+                    "export TERRAFORM_PROVIDER_SOURCE := hashicorp/aws\n"
+                    "export TERRAFORM_PROVIDER_REPO ?= "
+                    "https://github.com/hashicorp/terraform-provider-aws\n"
+                    "export TERRAFORM_DOCS_PATH ?= website/docs/r\n"
+                ),
+                f"{source}:internal/controller/namespaced/apigatewayv2/api/"
+                "zz_controller.go": 'o.Provider.Resources["aws_apigatewayv2_api"]',
+                f"{docs}:website/docs/r/apigatewayv2_api.html.markdown": (
+                    "# api\n\n## Example Usage\n\nexample\n\n"
+                    "## Argument Reference\n\n* `name`\n"
+                ),
+            },
+        )
+        arguments = (
+            "crossplane-contrib/provider-upjet-aws",
+            "v2.3.0",
+            "apigatewayv2.aws.m.upbound.io/v1beta1/API",
+        )
+
+        whole = tools.get_terraform_docs(*arguments)
+        section = tools.get_terraform_docs(*arguments, "Argument Reference")
+
+        self.assertIn("## Example Usage", whole["content"])
+        self.assertNotIn("content_section", whole)
+        self.assertEqual(section["content"], "## Argument Reference\n\n* `name`\n")
+        self.assertEqual(section["content_section"], "Argument Reference")
+        self.assertEqual(section["path"], whole["path"])
+        with self.assertRaisesRegex(ProviderToolError, "Available: Example Usage"):
+            tools.get_terraform_docs(*arguments, "Import")
+
     def test_missing_crd_returns_clear_error(self) -> None:
         tools = FakeProviderCRDTools(FakeMarketplace())
 
