@@ -27,7 +27,7 @@ RUN uv python install "$UV_PYTHON" \
 
 COPY mcp/server.py /app/server.py
 COPY mcp/catalog_tools.py /app/catalog_tools.py
-COPY mcp/definition_budget.py /app/definition_budget.py
+COPY mcp/response_budget.py /app/response_budget.py
 COPY mcp/fetch_cache.py /app/fetch_cache.py
 COPY mcp/git_source.py /app/git_source.py
 COPY mcp/github_source.py /app/github_source.py
@@ -58,6 +58,8 @@ ENV BUNDLE_URL="https://github.com/jkroepke/okf-crossplane-v2.git" \
     MCP_DISABLED_TOOLS="okf_computations,okf_trust,okf_impact,okf_sql,okf_diff,okf_refresh,okf_doctor" \
     OKF_CONTEXT_DEFAULT_MAX_TOKENS="2000" \
     CRD_DEFINITION_MAX_CHARS="24000" \
+    CRD_EXAMPLES_MAX="10" \
+    TERRAFORM_DOCS_MAX_CHARS="24000" \
     CACHE_DIR="/data/cache" \
     FETCH_CACHE_TTL_SECONDS="300" \
     FETCH_CACHE_MAX_ENTRIES="512" \

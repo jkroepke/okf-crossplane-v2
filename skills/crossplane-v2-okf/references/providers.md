@@ -23,8 +23,8 @@ For provider-specific resource questions, use this sequence and argument order. 
 
 1. Discover candidates: `provider_crd_search(provider_name, provider_version, crd_search_term)`. Use a focused kind, API group, or wildcard; do not infer a resource from name similarity.
 2. Select one and retrieve its schema: `provider_crd_get_definition(provider_name, provider_version, crd_name)`. Optionally use `path` (for example, `.spec` or `.spec.versions[0]`) when only a YAML subtree is needed; the tool returns that subtree. A large definition comes back without field descriptions and with deep objects collapsed; the `definition_reduced` field then says so. Select the subtree you need with `path` to read it in full.
-3. For manifest creation or review, retrieve example locations: `provider_crd_get_examples(provider_name, provider_version, crd_name)`.
-4. For an Upjet-managed resource, retrieve the mapped Terraform documentation with `provider_crd_get_terraform_docs(provider_name, provider_version, crd_name)` when field semantics, constraints, import behavior, or upstream examples matter.
+3. For manifest creation or review, retrieve example locations: `provider_crd_get_examples(provider_name, provider_version, crd_name)`. The examples most directly about the resource come first; when `truncated` is set, the list was cut and `count` gives the total.
+4. For an Upjet-managed resource, retrieve the mapped Terraform documentation with `provider_crd_get_terraform_docs(provider_name, provider_version, crd_name)` when field semantics, constraints, import behavior, or upstream examples matter. A long page is cut after the sections that fit and `content_sections` names all of them; pass one as `section` (for example `Argument Reference`) to read it.
 
 `crd_name` may be a kind, `group/Kind`, `group/version/Kind`, or a YAML fragment containing `apiVersion` and `kind`. After discovery, prefer `group/version/Kind` to make the API explicit and avoid ambiguous kinds.
 

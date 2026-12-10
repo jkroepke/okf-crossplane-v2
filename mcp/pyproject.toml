@@ -43,7 +43,7 @@ quote-style = "double"
 python-version = "3.14"
 
 [tool.ty.src]
-include = ["server.py", "catalog_tools.py", "definition_budget.py", "fetch_cache.py", "git_source.py", "github_source.py", "provider_crd_tools.py"]
+include = ["server.py", "catalog_tools.py", "response_budget.py", "fetch_cache.py", "git_source.py", "github_source.py", "provider_crd_tools.py"]
 exclude = [".agents"]
 
 [tool.ty.rules]

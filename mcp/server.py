@@ -112,6 +112,9 @@ provider_crds = ProviderCRDTools(
     source_cache=git_source_cache,
     # About 6,000 tokens. Set to 0 to always return the complete definition.
     max_definition_chars=int(os.environ.get("CRD_DEFINITION_MAX_CHARS", "24000")),
+    # The examples that are most directly about the resource come first.
+    max_examples=int(os.environ.get("CRD_EXAMPLES_MAX", "10")),
+    max_terraform_docs_chars=int(os.environ.get("TERRAFORM_DOCS_MAX_CHARS", "24000")),
 )
 
 
@@ -336,12 +339,15 @@ async def provider_crd_get_examples(
     provider_version: str,
     crd_name: str,
 ) -> dict[str, Any]:
-    """Get all matching YAML examples from an immutable provider source snapshot.
+    """Get the locations of YAML examples in an immutable provider source snapshot.
 
     Every YAML document under ``examples/`` and ``examples-generated/`` is
-    considered. Each result includes the zero-based indexes of matching
-    documents when a file contains multiple YAML documents. When no API version
-    is included in ``crd_name``, the latest served CRD API version is selected.
+    considered. Examples in a file named after the kind come first, examples
+    of other services that only use the resource come last, and a long list is
+    cut with ``truncated`` set. Each result includes the zero-based indexes of
+    matching documents when a file contains multiple YAML documents. When no
+    API version is included in ``crd_name``, the latest served CRD API version
+    is selected.
     """
     return await run_blocking(
         provider_crds.get_examples, provider_name, provider_version, crd_name
@@ -353,15 +359,23 @@ async def provider_crd_get_terraform_docs(
     provider_name: str,
     provider_version: str,
     crd_name: str,
+    section: str | None = None,
 ) -> dict[str, Any]:
     """Get Terraform documentation content and source metadata for an Upjet CRD.
 
     The provider Makefile selects the Terraform repository and version. The
     generated controller identifies the exact Terraform resource name. The
-    response includes the immutable repository, ref, path, and document content.
+    response includes the immutable repository, ref, path, and document
+    content. A long document is cut after the sections that fit, and
+    ``content_sections`` names all of them; pass one as ``section``, for
+    example ``Argument Reference``, to read it.
     """
     return await run_blocking(
-        provider_crds.get_terraform_docs, provider_name, provider_version, crd_name
+        provider_crds.get_terraform_docs,
+        provider_name,
+        provider_version,
+        crd_name,
+        section,
     )
 
 

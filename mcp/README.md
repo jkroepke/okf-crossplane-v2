@@ -32,7 +32,7 @@ unless the caller asks for sources. The index is built in memory from the
 loaded catalog on first use and again after `okf_refresh`; it needs no
 extension and no model.
 
-`definition_budget.py` keeps `provider_crd_get_definition` below
+`response_budget.py` keeps `provider_crd_get_definition` below
 `CRD_DEFINITION_MAX_CHARS` (default: 24000; `0` disables the limit).
 
 `MCP_DISABLED_TOOLS` lists the upstream `okf-mcp` tools that are not
