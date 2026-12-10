@@ -1,5 +1,5 @@
 [tools]
-"pipx:okf-ingest" = "0.13.1"
+"pipx:okf-ingest" = "0.14.2"
 uv = "0.13.9"
 
 [tasks.lint]
