@@ -32,7 +32,8 @@
         "MCP_TRANSPORT": "stdio",
         "BUNDLE_URL": "${CLAUDE_PLUGIN_ROOT}/catalog",
         "CACHE_DIR": "${CLAUDE_PLUGIN_DATA}/cache",
-        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv"
+        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv",
+        "PYTHONDONTWRITEBYTECODE": "1"
       }
     }
   }

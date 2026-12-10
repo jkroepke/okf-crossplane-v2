@@ -17,7 +17,8 @@
       "env": {
         "MCP_TRANSPORT": "stdio",
         "BUNDLE_URL": "${extensionPath}${/}catalog",
-        "CACHE_DIR": "${extensionPath}${/}.cache"
+        "CACHE_DIR": "${extensionPath}${/}.cache",
+        "PYTHONDONTWRITEBYTECODE": "1"
       }
     }
   }
