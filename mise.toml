@@ -1,6 +1,6 @@
 [tools]
 "pipx:okf-ingest" = "0.14.2"
-uv = "0.13.9"
+uv = "0.13.12"
 
 [tasks.lint]
 description = "Run all checks"
