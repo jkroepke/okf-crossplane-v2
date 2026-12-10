@@ -78,6 +78,7 @@ class FitDefinitionTest(unittest.TestCase):
         self.assertLessEqual(len(reduced), 4_000)
         assert note is not None
         self.assertIn("collapsed", note)
+        self.assertIn(".properties.forProvider", note)
         self.assertIn("<collapsed:", reduced)
         self.assertEqual(yaml.safe_load(reduced)["kind"], "CustomResourceDefinition")
 

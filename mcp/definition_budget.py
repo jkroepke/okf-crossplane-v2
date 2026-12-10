@@ -42,7 +42,9 @@ def fit_definition(definition_yaml: str, max_chars: int) -> tuple[str, str | Non
     return reduced, (
         "Field descriptions were omitted and nested objects below depth "
         f"{depth} were collapsed to fit the response budget. Select a "
-        "collapsed subtree with `path`, for example `.spec.versions[0]`."
+        "collapsed subtree with `path`, for example "
+        "`.spec.versions[0].schema.openAPIV3Schema.properties.spec"
+        ".properties.forProvider`."
     )
 
 
