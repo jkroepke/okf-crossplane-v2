@@ -47,7 +47,7 @@ The public MCP health endpoint is available at `https://crossplane.mcp.jkroepke.
 
 ## Self-hosting the MCP server
 
-The included container fetches this repository, ingests `catalog/` into a DuckDB catalog, and serves the `okf-mcp` tools over Streamable HTTP.
+The included container loads `catalog/` from this repository as an [okf-mcp remote bundle](https://github.com/travisjakel/okf-mcp/issues/1#issuecomment-7290403153) and serves the `okf-mcp` tools over Streamable HTTP. Set `BUNDLE_URL`, `BUNDLE_REF`, and `BUNDLE_SUBDIR` to serve another Git repository, branch, or folder; `BUNDLE_URL` also accepts a local directory.
 
 ```shell
 docker compose up --build --detach
@@ -58,7 +58,7 @@ starting the container. The token is optional.
 
 The local MCP endpoint is `http://127.0.0.1:8000/mcp`. Put it behind a TLS reverse proxy for `crossplane.mcp.jkroepke.de`.
 
-The catalog is refreshed at container startup. If fetching or ingestion fails and a previous catalog exists in the volume, the server continues with that last successful catalog.
+The catalog is fetched again at container startup and cached in the `/data` volume. If the fetch fails and a cached copy exists, the server continues with that copy. To reload a running server, add `okf_refresh` to the advertised tools by removing it from `MCP_DISABLED_TOOLS`; it clones the repository on every call, so it is off by default.
 
 The MCP tools are read-only, but the public endpoint has no application-level authentication. Apply request limits and access controls at the reverse proxy when required.
 

@@ -32,10 +32,8 @@ COPY mcp/fetch_cache.py /app/fetch_cache.py
 COPY mcp/git_source.py /app/git_source.py
 COPY mcp/github_source.py /app/github_source.py
 COPY mcp/provider_crd_tools.py /app/provider_crd_tools.py
-COPY mcp/entrypoint.sh /app/entrypoint.sh
 
-RUN chmod 0755 /app/entrypoint.sh \
-    && mkdir -p /data \
+RUN mkdir -p /data \
     && chown -R okf:okf /app /data /home/okf
 
 USER 65532:65532
@@ -44,7 +42,6 @@ ENV BUNDLE_URL="https://github.com/jkroepke/okf-crossplane-v2.git" \
     BUNDLE_REF="main" \
     BUNDLE_SUBDIR="catalog" \
     BUNDLE_NAME="crossplane-v2-okf" \
-    DB_PATH="/data/catalog.duckdb" \
     MCP_HOST="0.0.0.0" \
     MCP_PORT="8000" \
     MCP_PATH="/mcp" \
@@ -75,4 +72,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=30s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2).close()"
 
-ENTRYPOINT ["/usr/bin/tini", "--", "/app/entrypoint.sh"]
+ENTRYPOINT ["/usr/bin/tini", "--", "python", "/app/server.py"]

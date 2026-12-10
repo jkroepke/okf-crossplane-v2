@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import sys
 import tempfile
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -76,7 +77,6 @@ def ensure_writable_directory(path: Path) -> Path:
     return path
 
 
-db_path = Path(os.environ.get("DB_PATH", "/data/catalog.duckdb")).resolve()
 cache_dir = ensure_writable_directory(
     Path(os.environ.get("CACHE_DIR", "/data/cache")).resolve()
 )
@@ -114,18 +114,63 @@ provider_crds = ProviderCRDTools(
     max_definition_chars=int(os.environ.get("CRD_DEFINITION_MAX_CHARS", "24000")),
 )
 
-if not db_path.is_file():
-    raise RuntimeError(f"DuckDB catalog does not exist: {db_path}")
 
-upstream.reg.add(bundle_name, str(db_path))
+def bundle_source() -> str:
+    """The catalog to serve: a Git or archive URL, a directory, or a DuckDB file.
+
+    ``BUNDLE_URL`` may carry ``BUNDLE_SUBDIR`` and ``BUNDLE_REF``. Without it,
+    ``DB_PATH`` names a catalog that ``okf ingest`` built beforehand.
+    """
+    source = os.environ.get("BUNDLE_URL", "").strip()
+    if not source:
+        return os.environ.get("DB_PATH", "/data/catalog.duckdb")
+    if not upstream.R.is_remote(source):
+        return source
+    options = [
+        f"{key}={value}"
+        for key, value in (
+            ("subdir", os.environ.get("BUNDLE_SUBDIR", "").strip()),
+            ("branch", os.environ.get("BUNDLE_REF", "").strip()),
+        )
+        if value
+    ]
+    return f"{source}#{'&'.join(options)}" if options else source
+
+
+def load_bundle(source: str) -> None:
+    """Load the catalog, fetching a remote one again at every start.
+
+    okf-mcp keeps the last fetched copy below ``CACHE_DIR``. When the fetch
+    fails, that copy is served instead, so the server survives a restart
+    without network access.
+    """
+    upstream.reg.cache_dir = str(cache_dir / "bundles")
+    upstream.reg.refresh_remote = True
+    try:
+        upstream.reg.add(bundle_name, source)
+    except Exception as error:
+        if not upstream.R.is_remote(source):
+            raise RuntimeError(
+                f"Cannot load the OKF bundle {source}: {error}"
+            ) from error
+        print(
+            f"Fetching {source} failed ({error}); trying the cached copy",
+            file=sys.stderr,
+        )
+        upstream.reg.refresh_remote = False
+        upstream.reg.add(bundle_name, source)
+
+
+load_bundle(bundle_source())
 
 mcp = upstream.mcp
 
 # Maintenance and analysis tools from okf-mcp that an answering agent does not
 # need. Each advertised tool costs every client about 150 tokens of context
-# before the first question. ``okf_diff`` and ``okf_refresh`` also always fail
-# here, because the server loads a static catalog. Set MCP_DISABLED_TOOLS to an
-# empty string to advertise all of them.
+# before the first question. ``okf_refresh`` and ``okf_diff`` also clone the
+# bundle repository on every call, which an unauthenticated public endpoint
+# should not offer to every client. Set MCP_DISABLED_TOOLS to an empty string
+# to advertise all of them.
 DEFAULT_DISABLED_TOOLS = (
     "okf_computations,okf_trust,okf_impact,okf_sql,okf_diff,okf_refresh,okf_doctor"
 )
@@ -140,6 +185,12 @@ for disabled_tool in disabled_tools:
 context_default_max_tokens = env_positive_int("OKF_CONTEXT_DEFAULT_MAX_TOKENS", 2000)
 
 
+def catalog_version() -> object:
+    """Changes when ``okf_refresh`` replaces the loaded catalog."""
+    bundle = upstream.reg.get(bundle_name)
+    return id(bundle.con), bundle.fetched_at
+
+
 def load_catalog_rows() -> list[dict[str, Any]]:
     with upstream.reg.lock:
         cursor = upstream.reg.get(bundle_name).con.execute(
@@ -150,7 +201,7 @@ def load_catalog_rows() -> list[dict[str, Any]]:
         return [dict(zip(columns, row, strict=True)) for row in cursor.fetchall()]
 
 
-catalog = CatalogTools(load_catalog_rows)
+catalog = CatalogTools(load_catalog_rows, catalog_version)
 # The MCP SDK 2.x takes the HTTP transport options as arguments of ``run``;
 # they are no longer fields of ``mcp.settings``.
 mcp_path = os.environ.get("MCP_PATH", "/mcp")

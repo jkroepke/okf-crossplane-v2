@@ -203,11 +203,18 @@ class CatalogTools:
 
     ``load_rows`` returns one mapping per concept with the keys ``path``,
     ``title``, ``description``, ``type``, ``tags``, ``frontmatter`` and
-    ``body``. It is called once; the catalog is static while the server runs.
+    ``body``. The rows are indexed once, and again whenever ``version`` returns
+    a different value, which is how a refreshed catalog is picked up.
     """
 
-    def __init__(self, load_rows: Callable[[], list[dict[str, Any]]]) -> None:
+    def __init__(
+        self,
+        load_rows: Callable[[], list[dict[str, Any]]],
+        version: Callable[[], object] | None = None,
+    ) -> None:
         self._load_rows = load_rows
+        self._version = version
+        self._indexed_version: object = None
         self._lock = threading.Lock()
         self._concepts: dict[str, Concept] | None = None
         self._sections: list[Section] = []
@@ -219,14 +226,21 @@ class CatalogTools:
     # ---- index ---------------------------------------------------------------
 
     def _index(self) -> dict[str, Concept]:
+        version = self._version() if self._version else None
         with self._lock:
-            if self._concepts is None:
+            if self._concepts is None or version != self._indexed_version:
                 self._build()
+                self._indexed_version = version
             assert self._concepts is not None
             return self._concepts
 
     def _build(self) -> None:
         concepts: dict[str, Concept] = {}
+        self._sections = []
+        self._term_frequencies = []
+        self._lengths = []
+        self._document_frequency = Counter()
+        self._average_length = 0.0
         for row in self._load_rows():
             path = str(row["path"])
             frontmatter = _frontmatter(row.get("frontmatter"))

@@ -215,6 +215,29 @@ class ReadTest(unittest.TestCase):
 
         self.assertEqual(len(calls), 1)
 
+    def test_rows_are_indexed_again_when_the_version_changes(self) -> None:
+        rows = [dict(row) for row in ROWS]
+        version = [1]
+        catalog = CatalogTools(lambda: [dict(row) for row in rows], lambda: version[0])
+
+        self.assertIn("No section matches", catalog.search("kubelet"))
+        rows.append(
+            {
+                "path": "core/kubelet.md",
+                "type": "note",
+                "title": "Kubelet",
+                "description": "",
+                "tags": [],
+                "frontmatter": "{}",
+                "body": "# Overview\n\nThe kubelet runs pods.\n",
+            }
+        )
+        self.assertIn("No section matches", catalog.search("kubelet"))
+        version[0] = 2
+
+        self.assertIn("1. core/kubelet.md#overview", catalog.search("kubelet"))
+        self.assertEqual(catalog.search("usage deletion").count("core/usages.md#"), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
