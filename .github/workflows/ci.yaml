@@ -22,7 +22,7 @@ jobs:
           persist-credentials: 'false'
 
       - name: Install mise tools
-        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
       - run: mise run lint
 
@@ -81,7 +81,7 @@ jobs:
           persist-credentials: 'false'
 
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           no-project: "true"
           enable-cache: "auto"
