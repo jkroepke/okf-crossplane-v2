@@ -42,6 +42,7 @@ ENV BUNDLE_URL="https://github.com/jkroepke/okf-crossplane-v2.git" \
     BUNDLE_REF="main" \
     BUNDLE_SUBDIR="catalog" \
     BUNDLE_NAME="crossplane-v2-okf" \
+    MCP_TRANSPORT="streamable-http" \
     MCP_HOST="0.0.0.0" \
     MCP_PORT="8000" \
     MCP_PATH="/mcp" \

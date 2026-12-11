@@ -1,0 +1,40 @@
+{
+  "name": "okf-crossplane-v2",
+  "displayName": "Crossplane v2 OKF",
+  "description": "Curated Crossplane v2 knowledge and a local read-only MCP server",
+  "author": {
+    "name": "Jan-Otto Kröpke",
+    "url": "https://github.com/jkroepke"
+  },
+  "homepage": "https://github.com/jkroepke/okf-crossplane-v2",
+  "repository": "https://github.com/jkroepke/okf-crossplane-v2",
+  "license": "Apache-2.0",
+  "keywords": [
+    "crossplane",
+    "crossplane-v2",
+    "okf",
+    "mcp"
+  ],
+  "mcpServers": {
+    "crossplane-v2-okf": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--frozen",
+        "--no-dev",
+        "--project",
+        "${CLAUDE_PLUGIN_ROOT}/mcp",
+        "python",
+        "${CLAUDE_PLUGIN_ROOT}/mcp/server.py"
+      ],
+      "env": {
+        "MCP_TRANSPORT": "stdio",
+        "BUNDLE_URL": "${CLAUDE_PLUGIN_ROOT}/catalog",
+        "CACHE_DIR": "${CLAUDE_PLUGIN_DATA}/cache",
+        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  }
+}

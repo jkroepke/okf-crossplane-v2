@@ -1,0 +1,25 @@
+{
+  "name": "okf-crossplane-v2",
+  "version": "0.1.0",
+  "mcpServers": {
+    "crossplane-v2-okf": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--frozen",
+        "--no-dev",
+        "--project",
+        "${extensionPath}${/}mcp",
+        "python",
+        "${extensionPath}${/}mcp${/}server.py"
+      ],
+      "env": {
+        "MCP_TRANSPORT": "stdio",
+        "BUNDLE_URL": "${extensionPath}${/}catalog",
+        "CACHE_DIR": "${extensionPath}${/}.cache",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  }
+}
