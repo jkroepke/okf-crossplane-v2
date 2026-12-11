@@ -15,7 +15,7 @@ dev = [
   "ruff>=0.15.0",
   # Newer ty releases add strict rules that `all = "error"` below turns on;
   # they flag about 20 existing lines. Raise this together with those fixes.
-  "ty==0.0.115",
+  "ty==1.1.0",
 ]
 
 [tool.uv]
