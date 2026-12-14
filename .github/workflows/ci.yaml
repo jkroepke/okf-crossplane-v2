@@ -86,9 +86,13 @@ jobs:
           no-project: "true"
           enable-cache: "auto"
 
-      - run: |
-          mkdir -p pages
-          uvx --from okf-generator okf visualize ./catalog pages/index.html
+      - name: Render the catalog pages and graph
+        run: |
+          # Use the okf-ingest release that mise.toml pins for validation.
+          version="$(sed -n 's/^"pipx:okf-ingest" = "\(.*\)"$/\1/p' mise.toml)"
+          test -n "$version"
+          uvx --from "okf-ingest[html]==${version}" okf html ./catalog --out pages --title "Crossplane v2 OKF"
+          uvx --from "okf-ingest==${version}" okf graph ./catalog --out pages/graph.html --title "Crossplane v2 OKF"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
