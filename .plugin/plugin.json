@@ -1,7 +1,7 @@
 {
   "name": "okf-crossplane-v2",
   "version": "0.1.0",
-  "description": "Curated Crossplane v2 knowledge and read-only MCP tools",
+  "description": "Curated Crossplane v2 knowledge skill",
   "author": {
     "name": "Jan-Otto Kröpke",
     "email": "mail@jkroepke.de",
@@ -13,9 +13,7 @@
   "keywords": [
     "crossplane",
     "crossplane-v2",
-    "okf",
-    "mcp"
+    "okf"
   ],
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "skills": "./skills/"
 }

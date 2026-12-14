@@ -171,7 +171,7 @@ mcp = upstream.mcp
 # Maintenance and analysis tools from okf-mcp that an answering agent does not
 # need. Each advertised tool costs every client about 150 tokens of context
 # before the first question. ``okf_refresh`` and ``okf_diff`` also clone the
-# bundle repository on every call, which an unauthenticated public endpoint
+# bundle repository on every call, which an unauthenticated shared endpoint
 # should not offer to every client. Set MCP_DISABLED_TOOLS to an empty string
 # to advertise all of them.
 DEFAULT_DISABLED_TOOLS = (
@@ -391,4 +391,15 @@ async def healthz(_: Request) -> JSONResponse:
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http", **transport_options)
+    # ``stdio`` lets an agent start the server as a child process, as the
+    # Claude Code plugin and the Qwen Code extension do. The container serves
+    # Streamable HTTP.
+    transport = os.environ.get("MCP_TRANSPORT", "streamable-http").strip().lower()
+    if transport == "stdio":
+        mcp.run(transport="stdio")
+    elif transport == "streamable-http":
+        mcp.run(transport="streamable-http", **transport_options)
+    else:
+        raise ValueError(
+            f"MCP_TRANSPORT must be stdio or streamable-http, received {transport!r}"
+        )

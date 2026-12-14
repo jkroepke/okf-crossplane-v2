@@ -1,7 +1,7 @@
 {
   "name": "okf-crossplane-v2",
   "version": "0.1.0",
-  "description": "Curated Crossplane v2 knowledge and read-only MCP tools",
+  "description": "Curated Crossplane v2 knowledge skill",
   "author": {
     "name": "Jan-Otto Kröpke",
     "email": "mail@jkroepke.de",
@@ -13,15 +13,13 @@
   "keywords": [
     "crossplane",
     "crossplane-v2",
-    "okf",
-    "mcp"
+    "okf"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Crossplane v2 OKF",
     "shortDescription": "Ground Crossplane v2 work in curated knowledge.",
-    "longDescription": "Adds a Crossplane v2 guidance skill and read-only MCP tools backed by the Open Knowledge Format catalog.",
+    "longDescription": "Adds a Crossplane v2 guidance skill backed by the Open Knowledge Format catalog. Run the MCP server locally to give it read-only catalog tools.",
     "developerName": "Jan-Otto Kröpke",
     "category": "Developer Tools",
     "capabilities": [

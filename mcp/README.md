@@ -17,6 +17,10 @@ directory. A remote bundle is fetched at every start and cached below
 `CACHE_DIR/bundles`; when the fetch fails, the cached copy is served. Without
 `BUNDLE_URL`, `DB_PATH` names a DuckDB catalog built with `okf ingest`.
 
+`MCP_TRANSPORT` selects `streamable-http` (default, used by the container) or
+`stdio`, which the Claude Code plugin and the Qwen Code extension use to start
+the server as a child process.
+
 To run against the working tree:
 
 ```shell

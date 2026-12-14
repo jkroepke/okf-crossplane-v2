@@ -11,7 +11,7 @@ body:
       options:
         - Catalog content (catalog/)
         - MCP server (mcp/)
-        - Skill or plugin (skills/, .plugin/, .codex-plugin/)
+        - Skill or plugin (skills/, .plugin/, .claude-plugin/, .codex-plugin/, qwen-extension.json)
         - Other
     validations:
       required: true
