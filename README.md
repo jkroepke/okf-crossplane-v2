@@ -9,6 +9,8 @@ This repository provides a structured knowledge catalog for the Crossplane v2 ec
 
 The goal is to make Crossplane concepts, APIs, providers, composition functions, documentation, and practical examples easier to discover and understand. The catalog is designed for both humans and knowledge-aware tools.
 
+Browse the catalog at <https://jkroepke.github.io/okf-crossplane-v2/>, or explore how its concepts link to each other in the [link graph](https://jkroepke.github.io/okf-crossplane-v2/graph.html).
+
 ## Installation
 
 > [!WARNING]
