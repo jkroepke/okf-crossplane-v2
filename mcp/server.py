@@ -171,7 +171,7 @@ mcp = upstream.mcp
 # Maintenance and analysis tools from okf-mcp that an answering agent does not
 # need. Each advertised tool costs every client about 150 tokens of context
 # before the first question. ``okf_refresh`` and ``okf_diff`` also clone the
-# bundle repository on every call, which an unauthenticated public endpoint
+# bundle repository on every call, which an unauthenticated shared endpoint
 # should not offer to every client. Set MCP_DISABLED_TOOLS to an empty string
 # to advertise all of them.
 DEFAULT_DISABLED_TOOLS = (

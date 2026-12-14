@@ -31,40 +31,20 @@ qwen extensions install https://github.com/jkroepke/okf-crossplane-v2
 
 Select `okf-crossplane-v2` when asked. Run `qwen extensions update okf-crossplane-v2` to get the latest catalog.
 
-### Other agents: hosted MCP server
+### Other agents
 
-> [!WARNING]
-> The public MCP server is a temporary early-access service for early adopters. Its availability is not guaranteed, and it may change or be removed without notice. For reliable or production use, use the local setup above or self-host the included container.
-
-Codex and other agents can't yet start an MCP server that ships inside a plugin, so their plugin uses the hosted server. Install the companion skill and the hosted MCP server together as a plugin for every detected supported agent:
+Codex and other agents can't yet start an MCP server that ships inside a plugin. Run the MCP server locally with the included container (see [Self-hosting the MCP server](#self-hosting-the-mcp-server)), then register it and install the companion skill:
 
 ```shell
-npx plugins add jkroepke/okf-crossplane-v2
-```
-
-Pass `--target codex` to install only in Codex. Restart the selected agents
-after installation.
-
-Alternatively, install the hosted OKF-aware MCP server globally:
-
-```shell
-npx add-mcp \
-  https://crossplane.mcp.jkroepke.de/mcp \
+npx add-mcp http://127.0.0.1:8000/mcp \
   --name crossplane-v2-okf \
   --global
-```
-
-Then install the companion skill so the agent prefers this bundle over generic documentation providers for Crossplane v2 questions:
-
-```shell
 npx skills add jkroepke/okf-crossplane-v2 \
   --skill crossplane-v2-okf \
   --global
 ```
 
-Both standalone installers detect supported agents and ask where the integration should be installed. Restart the selected agent after installation.
-
-The public MCP health endpoint is available at `https://crossplane.mcp.jkroepke.de/healthz`.
+Both installers detect supported agents and ask where the integration should be installed. Restart the selected agent after installation. `npx plugins add jkroepke/okf-crossplane-v2` installs the skill alone.
 
 ## Self-hosting the MCP server
 
@@ -77,11 +57,11 @@ docker compose up --build --detach
 To authenticate the server's GitHub requests, export `GITHUB_TOKEN` before
 starting the container. The token is optional.
 
-The local MCP endpoint is `http://127.0.0.1:8000/mcp`. Put it behind a TLS reverse proxy for `crossplane.mcp.jkroepke.de`.
+The local MCP endpoint is `http://127.0.0.1:8000/mcp`. To serve it on another host name, put it behind a TLS reverse proxy and add the host name to `MCP_ALLOWED_HOSTS` and its origin to `MCP_ALLOWED_ORIGINS`.
 
 The catalog is fetched again at container startup and cached in the `/data` volume. If the fetch fails and a cached copy exists, the server continues with that copy. To reload a running server, add `okf_refresh` to the advertised tools by removing it from `MCP_DISABLED_TOOLS`; it clones the repository on every call, so it is off by default.
 
-The MCP tools are read-only, but the public endpoint has no application-level authentication. Apply request limits and access controls at the reverse proxy when required.
+The MCP tools are read-only, but the server has no application-level authentication. When you expose it beyond localhost, apply request limits and access controls at the reverse proxy.
 
 ### Catalog tools for small context windows
 
