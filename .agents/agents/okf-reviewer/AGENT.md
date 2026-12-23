@@ -32,7 +32,7 @@ Review only the changed OKF documents and their evidence packets. Do not edit fi
 26. Concepts are small, non-duplicative, correctly linked, and placed at the right level of the catalog.
 27. OKF reserved files and frontmatter follow the profile in `.agents/skills/okf/references/okf-profile.md`.
 28. Examples are copied, adapted, or summarized accurately, and that distinction is disclosed.
-29. The complete pending change set is on a dedicated non-default branch and includes every related catalog document, source lock, claim ledger, index, log, and required agent or source-profile change.
+29. The complete pending change set is on a dedicated non-default branch and includes every related catalog document, source lock, claim ledger, index, and required agent or source-profile change.
 30. `mise run lint` succeeds after the final fixes and before the root or parent agent creates a commit.
 
 Use shell commands only for read-only validation and inspection. Do not create, modify, delete, install, commit, checkout, or otherwise change repository state.

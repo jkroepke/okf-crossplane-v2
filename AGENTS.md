@@ -86,7 +86,8 @@ This repository contains an Open Knowledge Format (OKF) knowledge bundle for the
 - Generated knowledge belongs under `catalog/`.
 - Target OKF v0.3 (`.agents/skills/okf/references/okf-spec.md`). Only the bundle-root `catalog/index.md` has frontmatter among the reserved files: `okf_version: "0.3"`, `title`, `description`, and `license`. Keep these keys when you change the root index.
 - Every non-reserved OKF Markdown document must contain parseable YAML frontmatter with a non-empty `type` field.
-- `index.md` and `log.md` follow the OKF reserved-file rules. Subdirectory `index.md` files and every `log.md` have no frontmatter.
+- `index.md` follows the OKF reserved-file rules. Subdirectory `index.md` files have no frontmatter.
+- The catalog has no `log.md`. OKF v0.3 makes it optional, and Git history and pull requests already record changes. Do not add one.
 - Links and path fields without a leading `/` resolve from the directory of the file that contains them. Use relative links such as `../core/composition.md`, or `/core/composition.md` from the bundle root. Never write a bundle-root path without the leading `/`.
 - Write every OKF timestamp (`generated.at`, `verified[].at`, `stale_after`, `sources[].last_modified`, `usage_window.from`, `usage_window.to`) as a quoted RFC 3339 date-time with an offset, for example `"2026-11-22T00:00:00Z"`. OKF v0.3 also accepts date-only values; this repository does not.
 - Record the current representation with `generated.by` and `generated.at`; do not emit the superseded v0.1 `timestamp` field. `generated.at` is the time of the last meaningful content change; do not change it for formatting, whitespace, or link repairs.
