@@ -9,6 +9,8 @@ than the specification, the stricter rule applies to this catalog.
   write duplicate keys (§4).
 - `index.md` and `log.md` follow their reserved roles: only the bundle-root
   `index.md` has frontmatter, and `log.md` never has frontmatter.
+- `log.md` is optional (§9). This catalog does not use one; Git history and
+  pull requests record changes.
 
 OKF v0.3 treats a `.md` file without frontmatter or without `type` as a
 non-concept, not as an error. This catalog is stricter: every non-reserved

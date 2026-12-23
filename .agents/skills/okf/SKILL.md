@@ -186,7 +186,7 @@ Rules:
 - record the current representation with `generated.by` and `generated.at`; never emit the superseded v0.1 `timestamp` field
 - add `verified` only when an actual machine or human verification event occurred
 - update affected `index.md` files for progressive disclosure
-- update `log.md` only with high-level knowledge changes
+- do not create or update `log.md` files; Git history and pull requests record catalog changes
 - label design-derived material as historical context and pair current facts with current implementation or documentation evidence
 - identify third-party examples as community examples and name their originating repository
 - distinguish copied examples, adapted examples, and summarized patterns
