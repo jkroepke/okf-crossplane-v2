@@ -5,6 +5,21 @@ title: Crossplane catalog claim ledger
 
 # Scope
 
+## function-environment-configs v0.9.4 response TTL
+
+Selected update candidate `function-environment-configs@v0.9.4:F02`, on the
+v0.9.4 lock set by F01. Research timestamp 2026-12-26. Tag contents show the
+`ttl` field from v0.9.0 on. The field is Beta because only v1beta1 is served;
+the flag is `Not stated by selected sources`. go.mod selects function-sdk-go
+v0.7.1, already locked.
+
+| Concept | Exact claim | Class | Source role | Confidence | Feature state / evidence |
+|---|---|---|---|---|---|
+| functions/function-environment-configs/response-ttl | A valid top-level `ttl` input replaces the flag value; an invalid one is ignored. | behavior | primary | corroborated | Beta; [code](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L48-L66), [README](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/README.md#L363-L395), [tests](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn_test.go#L1186-L1239) |
+| functions/function-environment-configs/response-ttl | `--ttl` defaults to one minute and an invalid value stops startup. | behavior | primary | direct | Not stated; [flag](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/main.go#L21), [parse](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/main.go#L32-L37), [default](https://github.com/crossplane/function-sdk-go/blob/176ccd5428a608f823c8c7562ffb090ca2c166d5/response/response.go#L34-L48) |
+| functions/function-environment-configs/response-ttl | v0.7.2 always returned the SDK default TTL. | historical context | primary | direct | Not stated; [v0.7.2](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L45) |
+| functions/function-environment-configs/response-ttl | Crossplane v2.5.0 uses the smallest non-zero TTL in the pipeline. | behavior | supporting | direct | Not stated; [composer](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/controller/apiextensions/composite/composition_functions.go#L514-L519) |
+
 ## function-environment-configs v0.9.4 selection by environment value
 
 Selected update candidate `function-environment-configs@v0.9.4:F01`. Advanced
