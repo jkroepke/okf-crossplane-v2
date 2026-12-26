@@ -5,6 +5,23 @@ title: Crossplane catalog claim ledger
 
 # Scope
 
+## Crossplane CLI v2.5.1 JSON Schema output and observed XR handling
+
+User-selected correction for `crossplane-cli` v2.5.1, not a feature candidate.
+Advanced the lock from v2.5.0 to v2.5.1
+(`e3483888e356949b176fb5dc8ea2cc15188e99b2`), the highest stable tag, and kept
+v2.5.0 as `crossplane-cli-v2.5.0` for the other CLI concepts. Research
+timestamp 2026-12-26. `main.go`, `xrd/convert.go` and `convert_test.go` are
+unchanged between the two tags. The CLI documentation series stays cli-v2.5 at
+the locked commit.
+
+| Concept | Exact claim | Class | Source role | Confidence | Feature state / evidence |
+|---|---|---|---|---|---|
+| cli/xrd-convert | Only object schemas with declared properties and no explicit `additionalProperties` are closed; objects without declared properties stay open. v2.5.0 closed every object schema. | behavior | primary | direct | Beta; [mutation](https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/internal/schemas/generator/json.go#L235-L275), [tests](https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/internal/schemas/generator/json_test.go#L82-L193), [v2.5.0](https://github.com/crossplane/cli/blob/1acb525095a4e43c9a765954efa66a47667a432b/internal/schemas/generator/json.go#L165-L205) |
+| cli/xrd-convert | Component schemas are embedded under `$defs` and references are rewritten to them. | behavior | primary | direct | Beta; [defs](https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/internal/schemas/generator/json.go#L167-L181), [refs](https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/internal/schemas/generator/json.go#L201-L233), [tests](https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/internal/schemas/generator/json_test.go#L82-L193) |
+| cli/xrd-convert | An object that declares properties and preserves unknown fields is still closed. | behavior | primary | inferred | Beta; the closing condition does not read the extension; [mutation](https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/internal/schemas/generator/json.go#L235-L275) |
+| cli/local-composition-rendering | `render` drops an observed resource with the XR's GVK, namespace and name; before, that copy overwrote the XR and every composed resource was dropped. | behavior | primary | direct | Not stated; [filter](https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/cmd/crossplane/render/convert.go#L293-L312), [test](https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/cmd/crossplane/render/convert_test.go#L33) |
+
 ## crossplane-runtime v2.5.0 ProviderConfig deletion protection
 
 Selected update candidate `crossplane-runtime@v2.5.0:F01`. Advanced the
