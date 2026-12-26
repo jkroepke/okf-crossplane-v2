@@ -5,6 +5,24 @@ title: Crossplane catalog claim ledger
 
 # Scope
 
+## function-kro v0.5.1 custom XR conditions
+
+Selected update candidate `function-kro@v0.5.1:F03`, on the v0.5.1 / KRO
+v0.10.0 locks set by F01. Research timestamp 2026-12-26. Tag contents show the
+feature from v0.4.0 on. Alpha because it needs a v1alpha1 ResourceGraph input.
+KRO's documented ownership of a custom `Ready` condition does not carry over;
+the function reserves that type. Crossplane v2.5.0 source is supporting
+evidence for how the XR conditions are written.
+
+| Concept | Exact claim | Class | Source role | Confidence | Feature state / evidence |
+|---|---|---|---|---|---|
+| functions/function-kro/custom-conditions | `status.conditions` entries built with `runtime.newCondition` become XR conditions, targeting the composite only. | API | primary | corroborated | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L633-L685), [example](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/example/conditions/composition.yaml#L14-L85), [tests](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn_test.go#L6013-L6333) |
+| functions/function-kro/custom-conditions | Reserved Crossplane types are left out with a warning. | behavior | primary | corroborated | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L633-L685), [differences](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/patches/UPSTREAM_DIFFERENCES.md#L80-L92), [tests](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn_test.go#L6013-L6333) |
+| functions/function-kro/custom-conditions | A condition waiting for data is left out and keeps its last value; a failing one gives a warning without failing the run. | behavior | primary | corroborated | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L633-L685), [tests](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn_test.go#L6013-L6333) |
+| functions/function-kro/custom-conditions | Built-in lookups are approximations: GraphResolved True, ResourcesReady and Ready follow resource readiness, InstanceManaged empty. | behavior | primary | corroborated | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L633-L685), [differences](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/patches/UPSTREAM_DIFFERENCES.md#L80-L92) |
+| functions/function-kro/custom-conditions | A resource without `readyWhen` counts as ready once rendered, so `ResourcesReady` can be True before it exists. | behavior | primary | direct | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/kro/graphengine/executor/crossplane.go#L294-L309) |
+| functions/function-kro/custom-conditions | After a fatal result Crossplane v2.5.0 sets custom conditions it did not receive to Unknown. | behavior | supporting | direct | Not stated; [reconciler](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/controller/apiextensions/composite/reconciler.go#L882-L897) |
+
 ## function-kro v0.5.1 function context in CEL
 
 Selected update candidate `function-kro@v0.5.1:F02`, on the v0.5.1 / KRO

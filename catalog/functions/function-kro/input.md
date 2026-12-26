@@ -4,7 +4,7 @@ title: function-kro ResourceGraph input
 description: Author Alpha ResourceGraph inputs with templates, external references, collections, conditions, readiness, status, and CEL expressions.
 resource: https://github.com/crossplane-contrib/function-kro
 tags: [crossplane, function, kro, resource-graph, cel, alpha]
-generated: { by: "process:crossplane-okf-generation", at: "2026-12-26T18:45:00Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-26T19:15:00Z" }
 sources:
   - id: input-type
     resource: 'https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/input/v1alpha1/input.go#L13-L32'
@@ -30,6 +30,9 @@ sources:
   - id: dimension-limit
     resource: 'https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L133-L140'
     title: 'forEach dimension limit'
+  - id: conditions-example
+    resource: 'https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/example/conditions/composition.yaml#L14-L45'
+    title: 'Custom conditions example'
   - id: kro-resource-basics
     resource: 'https://github.com/kubernetes-sigs/kro/blob/3bc58f0e76d9ed57c286696f178058752458134e/website/docs/docs/concepts/rgd/03-resource-basics.md#L12-L108'
     title: 'KRO v0.10.0 resource basics'
@@ -42,7 +45,7 @@ sources:
 source_repository: crossplane-contrib/function-kro
 source_tag: v0.5.1
 source_commit: ceff8b98fc9a963489e94c9ce8d64836eed7ddb8
-source_paths: [input/v1alpha1/input.go, package/input/kro.fn.crossplane.io_resourcegraphs.yaml, README.md, engine.go, fn.go]
+source_paths: [input/v1alpha1/input.go, package/input/kro.fn.crossplane.io_resourcegraphs.yaml, README.md, engine.go, fn.go, example/conditions]
 supporting_sources:
   - repository: kubernetes-sigs/kro
     tag: v0.10.0
@@ -69,7 +72,8 @@ applies to the input and to patterns that need it, not to the
 
 The top-level `status` and `resources` fields are optional. `status` is an
 object of CEL projections onto the XR status; `resources` is a list of resource
-definitions.[^input-type][^packaged-schema]
+definitions.[^input-type][^packaged-schema] A `conditions` list under `status`
+sets [custom XR conditions](custom-conditions.md).[^conditions-example]
 
 | Resource field | Contract |
 | --- | --- |
@@ -124,6 +128,7 @@ and projects status.
 [^xr-status-not-readable]: [XR schema for CEL without status](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/engine.go#L236-L255)
 [^dynamic-kind-refused]: [CEL in apiVersion or kind refused for ResourceGraph](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L183-L188)
 [^dimension-limit]: [forEach dimension limit](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L133-L140)
+[^conditions-example]: [Custom conditions example](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/example/conditions/composition.yaml#L14-L45)
 [^kro-resource-basics]: [KRO v0.10.0 resource basics](https://github.com/kubernetes-sigs/kro/blob/3bc58f0e76d9ed57c286696f178058752458134e/website/docs/docs/concepts/rgd/03-resource-basics.md#L12-L108)
 [^required-manifest-fields]: [KRO v0.10.0 required manifest fields](https://github.com/kubernetes-sigs/kro/blob/3bc58f0e76d9ed57c286696f178058752458134e/pkg/graphengine/compiler/context.go#L526-L551)
 [^kro-cel-expressions]: [KRO v0.10.0 CEL expressions](https://github.com/kubernetes-sigs/kro/blob/3bc58f0e76d9ed57c286696f178058752458134e/website/docs/docs/concepts/expressions/01-cel-expressions.md#L34-L114)
