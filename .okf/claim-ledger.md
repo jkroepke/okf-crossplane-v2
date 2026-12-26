@@ -5,6 +5,21 @@ title: Crossplane catalog claim ledger
 
 # Scope
 
+## function-kro v0.5.1 function context in CEL
+
+Selected update candidate `function-kro@v0.5.1:F02`, on the v0.5.1 / KRO
+v0.10.0 locks set by F01. Research timestamp 2026-12-26. Tag contents show
+`schema.context` from v0.4.0 on. Alpha because it needs a v1alpha1 input. The
+missing-key row is inferred from KRO's error classification; no function-kro
+test covers it.
+
+| Concept | Exact claim | Class | Source role | Confidence | Feature state / evidence |
+|---|---|---|---|---|---|
+| functions/function-kro/context-values | The function context is readable as `schema.context` in both inputs, without a schema. | API | primary | corroborated | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L119-L131), [README](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/README.md#L120-L133), [tests](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn_test.go#L3720-L3978), [Graph test](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn_test.go#L5138-L5233) |
+| functions/function-kro/context-values | A null context key holds the resource back; a null nested value renders as null. | behavior | primary | corroborated | Alpha; [tests](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn_test.go#L3720-L3978), [example](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/example/context/README.md#L3-L16) |
+| functions/function-kro/context-values | Integers in the context support CEL integer math. | behavior | primary | corroborated | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L149-L162), [tests](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn_test.go#L3720-L3978) |
+| functions/function-kro/context-values | A missing key counts as pending data, and blocks the XR when an existing resource reads it. | behavior | supporting | inferred | Alpha; [KRO errors](https://github.com/kubernetes-sigs/kro/blob/3bc58f0e76d9ed57c286696f178058752458134e/pkg/graphengine/runtime/errors.go#L23-L64), [failure](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/patches/UPSTREAM_DIFFERENCES.md#L9-L23) |
+
 ## function-kro v0.5.1 Graph input and evaluation refresh
 
 Selected update candidate `function-kro@v0.5.1:F01`. Advanced the lock from
