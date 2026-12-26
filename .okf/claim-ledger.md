@@ -5,6 +5,29 @@ title: Crossplane catalog claim ledger
 
 # Scope
 
+## function-environment-configs v0.9.4 selection by environment value
+
+Selected update candidate `function-environment-configs@v0.9.4:F01`. Advanced
+the lock from v0.7.2 to v0.9.4 (`79e2b57f4dfd49c11f25b67f6b467f992a65b800`), the
+highest stable tag, and kept v0.7.2 for the combined pipeline guide and the
+packaged-schema boundary. Research timestamp 2026-12-26. Tag contents show
+`FromEnvironmentFieldPath` and the packaged `toFieldPath` from v0.8.0 on. Beta
+because the Input API serves only v1beta1. The README does not document the
+matcher; the type comment, schema, code, and test do. The input, selection, and
+package pages were re-pinned, and the former `toFieldPath` schema conflict is
+recorded as resolved. The input page also attributed the matcher policy to
+`policy.resolution`; the code reads `fromFieldPathPolicy`.
+
+| Concept | Exact claim | Class | Source role | Confidence | Feature state / evidence |
+|---|---|---|---|---|---|
+| functions/function-environment-configs/environment-field-selectors | `FromEnvironmentFieldPath` reads a label value from the environment as a string. | API | primary | direct | Beta; [type](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/input/v1beta1/composition_environment.go#L184-L237), [schema](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/package/input/environmentconfigs.fn.crossplane.io_inputs.yaml#L94-L137), [code](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L379-L409) |
+| functions/function-environment-configs/environment-field-selectors | Requests are built from the incoming environment, then rebuilt from the merged environment, so a value loaded by the same step adds a request. | behavior | primary | direct | Beta; [first](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L74-L91), [second](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L149-L161), [test](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn_test.go#L1065-L1185) |
+| functions/function-environment-configs/environment-field-selectors | Missing Required values are fatal; missing Optional values skip the label, which can widen the match; a selector with no labels makes no request. | behavior | primary | direct | Beta; [code](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L379-L409), [comment](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/input/v1beta1/composition_environment.go#L204-L216), [skip](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L358-L374) |
+| functions/function-environment-configs/environment-field-selectors | A dependent chain can be at most five entries long on Crossplane v2.5.0. | behavior | primary | inferred | Not stated; derived from the capped loop; [loop](https://github.com/crossplane/crossplane/blob/90f0698999e9537bc59774f1d9ba541ce112ba55/internal/xfn/required_resources.go#L67-L180) |
+| functions/function-environment-configs/input | The packaged schema includes `toFieldPath`; v0.7.2 omitted it. | API | primary | direct | Beta; [v0.9.4](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/package/input/environmentconfigs.fn.crossplane.io_inputs.yaml#L163-L166), [v0.7.2](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/package/input/environmentconfigs.fn.crossplane.io_inputs.yaml#L70-L165) |
+| functions/function-environment-configs/selection-and-merge | Precedence is selected EnvironmentConfigs, then incoming environment, then `defaultData`; the source comments state the reverse for the last two. | behavior | primary | corroborated | Beta; [merge](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L115-L134), [order](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L432-L447), [test](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn_test.go#L814-L934) |
+| functions/function-environment-configs/input | A missing field-path value is governed by the matcher's `fromFieldPathPolicy`, not by `policy.resolution`. | behavior | primary | direct | Beta; [code](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L379-L409), [policy](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/input/v1beta1/composition_environment.go#L53-L85) |
+
 ## Crossplane CLI v2.5.1 JSON Schema output and observed XR handling
 
 User-selected correction for `crossplane-cli` v2.5.1, not a feature candidate.

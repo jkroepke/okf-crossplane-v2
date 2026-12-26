@@ -4,29 +4,35 @@ title: EnvironmentConfig selection and merge behavior
 description: Iterative resource requests, selector cardinality, sorting, deep-merge precedence, context output, and failure behavior.
 resource: https://github.com/crossplane-contrib/function-environment-configs
 tags: [crossplane, function, environment-config, context, merge]
-generated: { by: "process:okf-v0.2-migration", at: "2026-08-20T06:45:13Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-26T17:30:00Z" }
 sources:
   - id: requirement-construction-and-iteration-return
-    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L64-L77'
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L74-L91'
     title: 'Requirement construction and iteration return'
   - id: reference-and-selector-cardinality
-    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L178-L218'
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L206-L247'
     title: 'Reference and selector cardinality'
   - id: sorting-implementation
-    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L221-L315'
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L249-L343'
     title: 'Sorting implementation'
   - id: merge-inputs-and-precedence
-    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L101-L120'
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L115-L134'
     title: 'Merge inputs and precedence'
+  - id: map-merge-order
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L432-L447'
+    title: 'Map merge order'
+  - id: merge-test
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn_test.go#L814-L934'
+    title: 'Merge precedence test'
   - id: context-key-and-output-gvk
-    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L122-L134'
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L136-L147'
     title: 'Context key and output GVK'
   - id: destination-grouping-and-map-iteration
-    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L138-L175'
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L411-L430'
     title: 'Destination grouping and map iteration'
 source_repository: crossplane-contrib/function-environment-configs
-source_tag: v0.7.2
-source_commit: 5589092483aea1d65b9988f5116106585c4b516b
+source_tag: v0.9.4
+source_commit: 79e2b57f4dfd49c11f25b67f6b467f992a65b800
 source_paths: [fn.go, fn_test.go]
 feature_state: Beta
 feature_state_basis: The function input and selected EnvironmentConfig API are v1beta1.
@@ -39,6 +45,8 @@ Each configured source becomes a required-resource request named
 `apiextensions.crossplane.io/v1beta1`, kind `EnvironmentConfig`, matched by name
 or labels. The function returns requirements on every invocation; when results
 are not yet present, it returns without writing environment context.[^requirement-construction-and-iteration-return]
+Selectors that read a label from the environment can add requests on a later
+call; see [selecting by an environment value](environment-field-selectors.md).
 
 Reference mode accepts exactly one object. A required zero match or more than one returned object is fatal; an Optional zero match is skipped.[^reference-and-selector-cardinality]
 
@@ -53,15 +61,18 @@ Selector behavior is:
 The function recursively merges maps and replaces conflicting non-map values. Higher-precedence values are:
 
 1. later selected EnvironmentConfigs over earlier selected EnvironmentConfigs;
-2. selected EnvironmentConfig data over `defaultData`;
-3. `defaultData` over an incoming environment already present in request context.[^merge-inputs-and-precedence]
+2. selected EnvironmentConfig data over an incoming environment already present in request context;
+3. that incoming environment over `defaultData`.[^merge-inputs-and-precedence][^map-merge-order][^merge-test]
+
+Comments in the source state the reverse order for the last two. The code and
+its test show that the incoming environment wins.[^merge-inputs-and-precedence][^map-merge-order][^merge-test]
 
 The result is written at `apiextensions.crossplane.io/environment`. When the merged map has no GVK fields, the function adds `apiVersion: internal.crossplane.io/v1alpha1` and `kind: Environment` inside the context value.[^context-key-and-output-gvk]
 
 For sources sharing one `toFieldPath`, source and sorted match order are
 retained. Across distinct overlapping destination buckets, the implementation
-iterates a Go map, so relative overwrite order is unspecified. This is another
-reason not to depend on the currently schema-conflicted field.[^destination-grouping-and-map-iteration]
+iterates a Go map, so relative overwrite order is unspecified. Give each
+`toFieldPath` a separate subtree.[^destination-grouping-and-map-iteration]
 
 # Failure behavior
 
@@ -78,9 +89,11 @@ See the [combined pipeline guide](../environment-config-pipeline.md) before a
 later function also updates the reserved environment key; order determines the
 winner at conflicting paths.
 
-[^requirement-construction-and-iteration-return]: [Requirement construction and iteration return](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L64-L77)
-[^reference-and-selector-cardinality]: [Reference and selector cardinality](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L178-L218)
-[^sorting-implementation]: [Sorting implementation](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L221-L315)
-[^merge-inputs-and-precedence]: [Merge inputs and precedence](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L101-L120)
-[^context-key-and-output-gvk]: [Context key and output GVK](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L122-L134)
-[^destination-grouping-and-map-iteration]: [Destination grouping and map iteration](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/fn.go#L138-L175)
+[^requirement-construction-and-iteration-return]: [Requirement construction and iteration return](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L74-L91)
+[^reference-and-selector-cardinality]: [Reference and selector cardinality](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L206-L247)
+[^sorting-implementation]: [Sorting implementation](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L249-L343)
+[^merge-inputs-and-precedence]: [Merge inputs and precedence](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L115-L134)
+[^map-merge-order]: [Map merge order](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L432-L447)
+[^merge-test]: [Merge precedence test](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn_test.go#L814-L934)
+[^context-key-and-output-gvk]: [Context key and output GVK](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L136-L147)
+[^destination-grouping-and-map-iteration]: [Destination grouping and map iteration](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L411-L430)
