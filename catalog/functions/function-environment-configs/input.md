@@ -4,7 +4,7 @@ title: function-environment-configs Input v1beta1
 description: Default environment data, ordered EnvironmentConfig references or selectors, cardinality, sorting, and resolution.
 resource: https://github.com/crossplane-contrib/function-environment-configs
 tags: [crossplane, function, environment-config, schema, beta]
-generated: { by: "process:crossplane-okf-generation", at: "2026-12-26T17:30:00Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-26T17:45:00Z" }
 sources:
   - id: default-data-and-source-list
     resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/input/v1beta1/composition_environment.go#L24-L51'
@@ -24,6 +24,9 @@ sources:
   - id: runtime-tofieldpath-input
     resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/input/v1beta1/composition_environment.go#L115-L118'
     title: 'Runtime toFieldPath input'
+  - id: response-ttl-field
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/input/v1beta1/input.go#L25-L28'
+    title: 'Response ttl field'
   - id: v0-7-2-packaged-schema
     resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/package/input/environmentconfigs.fn.crossplane.io_inputs.yaml#L70-L165'
     title: 'v0.7.2 packaged schema without toFieldPath'
@@ -34,6 +37,7 @@ source_repository: crossplane-contrib/function-environment-configs
 source_tag: v0.9.4
 source_commit: 79e2b57f4dfd49c11f25b67f6b467f992a65b800
 source_paths:
+  - input/v1beta1/input.go
   - input/v1beta1/composition_environment.go
   - fn.go
   - package/input/environmentconfigs.fn.crossplane.io_inputs.yaml
@@ -57,6 +61,9 @@ feature_state_basis: The packaged schema serves and stores environmentconfigs.fn
 | `selector.matchLabels[].fromFieldPathPolicy` | `Required` by default; `Optional` skips the label when its field path has no value. |
 | `toFieldPath` | Path in the environment under which the selected data is placed. |
 | `policy.resolution` | `Required` by default; `Optional` permits a missing named reference. |
+
+The top-level `ttl` field, next to `spec`, sets the
+[response TTL](response-ttl.md).[^response-ttl-field]
 
 A field-path matcher is Required by default, and a missing value is fatal. With
 `fromFieldPathPolicy: Optional` on the matcher, a missing value skips that
@@ -88,5 +95,6 @@ historical comments.
 [^optional-field-path-matchers-and-all-skipped-selector-behavior]: [Optional field-path matchers and all-skipped selector behavior](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/fn.go#L345-L409)
 [^resolution-policy-and-unsupported-resolve-option]: [Resolution policy and unsupported resolve option](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/input/v1beta1/composition_environment.go#L53-L85)
 [^runtime-tofieldpath-input]: [Runtime toFieldPath input](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/input/v1beta1/composition_environment.go#L115-L118)
+[^response-ttl-field]: [Response `ttl` field](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/input/v1beta1/input.go#L25-L28)
 [^v0-7-2-packaged-schema]: [v0.7.2 packaged schema without `toFieldPath`](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/package/input/environmentconfigs.fn.crossplane.io_inputs.yaml#L70-L165)
 [^packaged-input-schema-source-properties]: [Packaged `toFieldPath` property](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/package/input/environmentconfigs.fn.crossplane.io_inputs.yaml#L163-L166)
