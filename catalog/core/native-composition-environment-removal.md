@@ -4,7 +4,7 @@ title: Native Composition environment removal
 description: The v1.18 boundary that removed Alpha native environment integration while retaining EnvironmentConfig resources.
 resource: https://github.com/crossplane/crossplane/releases/tag/v1.18.0
 tags: [crossplane, composition, environment-config, migration, removed]
-generated: { by: "process:okf-v0.2-migration", at: "2026-08-20T06:45:13Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-26T17:30:00Z" }
 sources:
   - id: v1-17-3-explicit-alpha-composition-field
     resource: 'https://github.com/crossplane/crossplane/blob/481d3ca7193c89708b9a40375381862d25d64006/apis/apiextensions/v1/composition_types.go#L62-L68'
@@ -74,7 +74,7 @@ Environment selection fields map to `function-environment-configs`; former
 environment patching moves to a downstream function such as
 `function-patch-and-transform`.[^official-v2-3-removal-and-migration-guidance]
 
-The selected current `function-environment-configs` release requires Crossplane 2.x. This catalog therefore documents the v1.18 change as historical migration context, not as a claim that function v0.7.2 runs on Crossplane 1.x.
+The selected current `function-environment-configs` release requires Crossplane 2.x. This catalog therefore documents the v1.18 change as historical migration context, not as a claim that function v0.9.4 runs on Crossplane 1.x.
 
 # Exclusions
 

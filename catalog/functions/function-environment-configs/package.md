@@ -4,20 +4,20 @@ title: function-environment-configs
 description: Retrieve and merge EnvironmentConfig resources into Composition function pipeline context.
 resource: https://github.com/crossplane-contrib/function-environment-configs
 tags: [crossplane, function, environment-config, composition]
-generated: { by: "process:okf-v0.2-migration", at: "2026-08-20T06:45:13Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-26T17:30:00Z" }
 sources:
   - id: package-description-and-context-key
-    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/package/crossplane.yaml#L10-L20'
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/package/crossplane.yaml#L10-L20'
     title: 'Package description and context key'
   - id: package-crossplane-version-constraint-and-capability
-    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/package/crossplane.yaml#L21-L25'
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/package/crossplane.yaml#L21-L25'
     title: 'Package Crossplane version constraint and capability'
   - id: readme-crossplane-2-x-warning
-    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/README.md#L5-L7'
+    resource: 'https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/README.md#L5-L7'
     title: 'README Crossplane 2.x warning'
 source_repository: crossplane-contrib/function-environment-configs
-source_tag: v0.7.2
-source_commit: 5589092483aea1d65b9988f5116106585c4b516b
+source_tag: v0.9.4
+source_commit: 79e2b57f4dfd49c11f25b67f6b467f992a65b800
 source_paths: [README.md, package/crossplane.yaml, go.mod]
 feature_state: Not stated by selected sources
 ---
@@ -29,9 +29,8 @@ cluster-scoped [EnvironmentConfig](../../core/environment-config.md) resources,
 merges their data, and writes the result to pipeline context at
 `apiextensions.crossplane.io/environment`.[^package-description-and-context-key]
 
-The selected stable release is v0.7.2 at
-`5589092483aea1d65b9988f5116106585c4b516b`; v0.7.1 is pinned at
-`054a6b8d08ae3e0c957a0e75359b14f88340ca39`.
+The selected stable release is v0.9.4 at
+`79e2b57f4dfd49c11f25b67f6b467f992a65b800`.
 
 # Compatibility and placement
 
@@ -50,6 +49,6 @@ Function package.
 
 - Build-time module versions do not establish a broader compatibility guarantee than the package's explicit Crossplane constraint.
 
-[^package-description-and-context-key]: [Package description and context key](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/package/crossplane.yaml#L10-L20)
-[^package-crossplane-version-constraint-and-capability]: [Package Crossplane version constraint and capability](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/package/crossplane.yaml#L21-L25)
-[^readme-crossplane-2-x-warning]: [README Crossplane 2.x warning](https://github.com/crossplane-contrib/function-environment-configs/blob/5589092483aea1d65b9988f5116106585c4b516b/README.md#L5-L7)
+[^package-description-and-context-key]: [Package description and context key](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/package/crossplane.yaml#L10-L20)
+[^package-crossplane-version-constraint-and-capability]: [Package Crossplane version constraint and capability](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/package/crossplane.yaml#L21-L25)
+[^readme-crossplane-2-x-warning]: [README Crossplane 2.x warning](https://github.com/crossplane-contrib/function-environment-configs/blob/79e2b57f4dfd49c11f25b67f6b467f992a65b800/README.md#L5-L7)

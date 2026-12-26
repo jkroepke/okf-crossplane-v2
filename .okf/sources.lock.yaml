@@ -289,10 +289,19 @@ sources:
     resolved_at: 2026-07-16
   function-environment-configs:
     repository: crossplane-contrib/function-environment-configs
+    tag: v0.9.4
+    commit: 79e2b57f4dfd49c11f25b67f6b467f992a65b800
+    previous_tag: v0.9.3
+    previous_commit: cd1a68ea5dbb5dd37faef13210f96a4f5a7c4f38
+    selected_by: user-selected okf-updates candidates function-environment-configs@v0.9.4:F01-F02
+    resolved_at: 2026-12-26
+  function-environment-configs-v0.7.2:
+    repository: crossplane-contrib/function-environment-configs
     tag: v0.7.2
     commit: 5589092483aea1d65b9988f5116106585c4b516b
     previous_tag: v0.7.1
     previous_commit: 054a6b8d08ae3e0c957a0e75359b14f88340ca39
+    selected_by: combined pipeline guide and the packaged-schema release boundary
     resolved_at: 2026-07-14
   function-auto-ready:
     repository: crossplane-contrib/function-auto-ready
