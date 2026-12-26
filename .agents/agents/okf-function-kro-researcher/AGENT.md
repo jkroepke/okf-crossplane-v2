@@ -27,8 +27,10 @@ Return only a compact evidence packet using
 - `input/**`
 - `fn.go`
 - `fn_test.go`
+- `engine.go`
 - `main.go`
 - `kro/**`
+- `patches/UPSTREAM_DIFFERENCES.md`
 - `schemas/**`
 - `example/**`
 - `go.mod`
@@ -42,7 +44,7 @@ semantics.
 
 - installation, Function reference, and pipeline placement
 - the complete function input API and packaged schema
-- how the function interprets KRO ResourceGraphDefinitions and produces desired
+- how the function interprets KRO ResourceGraphDefinitions and Graphs and produces desired
   Crossplane composed resources
 - observed/desired state, resource identity, readiness, context, and response
   behavior visible to composition authors
