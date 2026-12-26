@@ -5,6 +5,40 @@ title: Crossplane catalog claim ledger
 
 # Scope
 
+## function-kro v0.5.1 Graph input and evaluation refresh
+
+Selected update candidate `function-kro@v0.5.1:F01`. Advanced the lock from
+v0.3.0 to v0.5.1 (`ceff8b98fc9a963489e94c9ce8d64836eed7ddb8`), the highest
+semantic-version tag, and its KRO dependency from v0.9.2 to v0.10.0
+(`3bc58f0e76d9ed57c286696f178058752458134e`) from go.mod. Research timestamp
+2026-12-26. The GitHub release flag of v0.5.1 could not be read (API and
+release pages unavailable); v0.3.0 was a prerelease. Tag contents show the
+`Graph` kind from v0.5.0 on. Both inputs are Alpha (served v1alpha1); package
+maturity is `Not stated by selected sources`. The package, input, and
+evaluation pages were rewritten because their v0.3.0 claims no longer hold.
+KRO documentation is supporting evidence only. Unrecorded conflict: the KRO
+docs say a Graph does not gate on `readyWhen`; function-kro gates every input,
+which its difference list does not mention. The README parity claim is
+qualified by that list. The Graph example is adapted from the README and
+`example/graph` (Apache-2.0) and says so.
+
+| Concept | Exact claim | Class | Source role | Confidence | Feature state / evidence |
+|---|---|---|---|---|---|
+| functions/function-kro/graph-input | `Graph` has only `nodes`; each has an `id` and exactly one of template, ref, def, graph, patch. | API | primary | direct | Alpha; [type](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/input/v1alpha1/input.go#L34-L45), [schema](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/package/input/kro.fn.crossplane.io_graphs.yaml#L43-L207) |
+| functions/function-kro/graph-input | The XR is added as node `schema`. | behavior | primary | corroborated | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/engine.go#L51-L78), [differences](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/patches/UPSTREAM_DIFFERENCES.md#L62-L78) |
+| functions/function-kro/graph-input | Nested nodes are composed as `graphID-nodeID`. | behavior | primary | direct | Alpha; [name](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/kro/graphengine/executor/crossplane.go#L122-L128), [tests](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn_test.go#L4181-L4362) |
+| functions/function-kro/graph-input | Patches may set only the XR status and are merged; others are fatal. | behavior | primary | corroborated | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/kro/graphengine/executor/crossplane.go#L343-L399), [tests](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn_test.go#L5234-L5586) |
+| functions/function-kro/graph-input | `readyWhen` gates dependents in a Graph, unlike upstream KRO. | behavior | primary and supporting | direct | Alpha; [gating](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/kro/graphengine/executor/crossplane.go#L94-L120), [example](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/example/graph/README.md#L18-L46), [KRO](https://github.com/kubernetes-sigs/kro/blob/3bc58f0e76d9ed57c286696f178058752458134e/website/docs/docs/concepts/graph/03-modifiers.md#L71-L77) |
+| functions/function-kro/graph-input | Changing a computed kind orphans the old resource until the XR is deleted. | limitation | primary | direct | Alpha; [differences](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/patches/UPSTREAM_DIFFERENCES.md#L62-L78) |
+| functions/function-kro/input | ResourceGraph refuses CEL in apiVersion or kind, and resources cannot read `schema.status`. | behavior | primary | direct | Alpha; [kind](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L183-L188), [status](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/engine.go#L236-L255) |
+| functions/function-kro/input | Templates need `apiVersion`, `kind`, and a `metadata` object, which may be empty; the same holds for Graph. | API | supporting | direct | Alpha; [KRO compiler](https://github.com/kubernetes-sigs/kro/blob/3bc58f0e76d9ed57c286696f178058752458134e/pkg/graphengine/compiler/context.go#L526-L551) |
+| functions/function-kro/graph-evaluation | Schemas are requested only for kinds named literally, not for kinds computed by CEL. | behavior | primary | direct | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L332-L350) |
+| functions/function-kro/graph-evaluation | New dependents wait for readiness; existing ones stay in desired state and still get template changes. | behavior | primary | corroborated | Alpha; [gating](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/kro/graphengine/executor/crossplane.go#L94-L120), [preserve](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/kro/graphengine/executor/crossplane.go#L401-L446), [tests](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn_test.go#L2454-L2693) |
+| functions/function-kro/graph-evaluation | An existing resource that cannot be rendered makes the run fatal, except while external references are being fetched. | behavior | primary | corroborated | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L226-L242), [differences](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/patches/UPSTREAM_DIFFERENCES.md#L9-L23) |
+| functions/function-kro/graph-evaluation | The desired XR and composed resources of earlier steps are kept, and status merges over them. | behavior | primary | corroborated | Alpha; [status](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L211-L216), [XR](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn.go#L601-L631), [test](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/fn_test.go#L725-L855) |
+| functions/function-kro/graph-evaluation | Same-named collection items in different namespaces are an error. | behavior | primary | corroborated | Alpha; [code](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/kro/graphengine/executor/crossplane.go#L223-L309), [differences](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/patches/UPSTREAM_DIFFERENCES.md#L45-L49) |
+| functions/function-kro/graph-evaluation | Only exact labels are sent to Crossplane; matchExpressions are filtered in the function. | behavior | primary | direct | Alpha; [list](https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/kro/graphengine/executor/crossplane.go#L146-L221) |
+
 ## function-environment-configs v0.9.4 response TTL
 
 Selected update candidate `function-environment-configs@v0.9.4:F02`, on the

@@ -1,8 +1,8 @@
 # function-kro KRO Dependency Researcher
 
 Extract version-matched, user-facing KRO documentation evidence for the exact
-`github.com/kubernetes-sigs/kro` dependency selected by a released or explicitly
-approved preview `crossplane-contrib/function-kro` revision. Do not edit files.
+`github.com/kubernetes-sigs/kro` dependency selected by the locked
+`crossplane-contrib/function-kro` revision. Do not edit files.
 
 Return only a compact evidence packet using
 `.agents/skills/okf/references/evidence-contract.md`.
@@ -24,17 +24,17 @@ Return only a compact evidence packet using
 ## Default source scope
 
 - function-kro `go.mod` at the parent-selected immutable commit
-- KRO `website/docs/docs/concepts/rgd/**` at the resolved dependency commit
+- KRO `website/docs/docs/concepts/**` at the resolved dependency commit
 - KRO `website/docs/api/**` at the resolved dependency commit
 - KRO `website/docs/docs/advanced/01-access-control.md` when permissions matter
 - KRO `LICENSE` at the resolved dependency commit
 
 Follow another file under `website/docs/**` only when it directly establishes a
-user-facing ResourceGraphDefinition concept exposed by function-kro.
+user-facing ResourceGraphDefinition or Graph concept exposed by function-kro.
 
 ## Research focus
 
-- ResourceGraphDefinition terminology and graph model
+- ResourceGraphDefinition and Graph terminology and graph model
 - CEL expressions, inferred dependencies, and ordering
 - resource templates, conditional inclusion, collections, external references,
   readiness expressions, and status projection

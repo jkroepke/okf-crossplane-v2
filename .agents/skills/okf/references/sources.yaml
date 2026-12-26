@@ -87,8 +87,10 @@ primary_sources:
       - input
       - fn.go
       - fn_test.go
+      - engine.go
       - main.go
       - kro
+      - patches/UPSTREAM_DIFFERENCES.md
       - schemas
       - example
       - go.mod
@@ -345,7 +347,7 @@ supporting_sources:
     paths:
       - website/docs
       - LICENSE
-    usage: version-matched KRO ResourceGraphDefinition terminology and documented semantics; function-kro source remains authoritative for exposed behavior
+    usage: version-matched KRO ResourceGraphDefinition and Graph terminology and documented semantics; function-kro source remains authoritative for exposed behavior
   - id: crd-catalog
     repository: CustomResourceDefinition/catalog
     kind: community-crd-schema-catalog
