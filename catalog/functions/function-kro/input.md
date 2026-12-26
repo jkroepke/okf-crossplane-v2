@@ -4,7 +4,7 @@ title: function-kro ResourceGraph input
 description: Author Alpha ResourceGraph inputs with templates, external references, collections, conditions, readiness, status, and CEL expressions.
 resource: https://github.com/crossplane-contrib/function-kro
 tags: [crossplane, function, kro, resource-graph, cel, alpha]
-generated: { by: "process:crossplane-okf-generation", at: "2026-12-26T18:15:00Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-26T18:45:00Z" }
 sources:
   - id: input-type
     resource: 'https://github.com/crossplane-contrib/function-kro/blob/ceff8b98fc9a963489e94c9ce8d64836eed7ddb8/input/v1alpha1/input.go#L13-L32'
@@ -94,6 +94,8 @@ templates in more detail.[^kro-resource-basics]
 
 - Resources cannot read `schema.status`; the function removes the XR status
   from the CEL type of `schema`.[^xr-status-not-readable]
+- `schema.context` holds the [function context](context-values.md) from earlier
+  pipeline steps.[^readme-cel]
 - `apiVersion` and `kind` must be literal in a ResourceGraph. CEL there is a
   fatal error. Use a [`Graph`](graph-input.md) when the kind must be
   computed.[^dynamic-kind-refused]
