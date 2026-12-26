@@ -117,11 +117,19 @@ sources:
     resolved_at: 2026-08-21
   crossplane-cli:
     repository: crossplane/cli
+    tag: v2.5.1
+    commit: e3483888e356949b176fb5dc8ea2cc15188e99b2
+    previous_tag: v2.5.0
+    previous_commit: 1acb525095a4e43c9a765954efa66a47667a432b
+    selected_by: user-selected correction of catalog/cli/xrd-convert.md for crossplane-cli v2.5.1
+    resolved_at: 2026-12-26
+  crossplane-cli-v2.5.0:
+    repository: crossplane/cli
     tag: v2.5.0
     commit: 1acb525095a4e43c9a765954efa66a47667a432b
     previous_tag: v2.4.0
     previous_commit: ef9b974770a45e085aacee3b2cdda6284ab6cf51
-    selected_by: user-selected okf-updates candidates crossplane-cli@v2.5.0:F01-F06
+    selected_by: existing v2.5.0 CLI concepts and the xrd convert release boundary
     resolved_at: 2026-10-16
   crossplane-docs-cli-v2.5:
     repository: crossplane/docs

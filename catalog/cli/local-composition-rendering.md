@@ -4,7 +4,7 @@ title: Render a Composition locally
 description: Use the Crossplane CLI to execute a Pipeline Composition and its Functions locally against an example XR.
 resource: https://github.com/crossplane/cli
 tags: [crossplane, cli, composition, rendering, testing]
-generated: { by: "process:crossplane-okf-generation", at: "2026-10-16T22:00:00Z" }
+generated: { by: "process:crossplane-okf-generation", at: "2026-12-26T17:15:00Z" }
 sources:
   - id: cli-render-behavior-output-and-docker-guidance
     resource: 'https://github.com/crossplane/cli/blob/ef9b974770a45e085aacee3b2cdda6284ab6cf51/cmd/crossplane/render/xr/help/render.md#L1-L35'
@@ -72,6 +72,12 @@ sources:
   - id: v2-5-validate-command-exit
     resource: 'https://github.com/crossplane/cli/blob/1acb525095a4e43c9a765954efa66a47667a432b/cmd/crossplane/validate/cmd.go#L154-L163'
     title: 'CLI v2.5.0 resource validate returns the validation result error'
+  - id: v2-5-1-observed-xr-filter
+    resource: 'https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/cmd/crossplane/render/convert.go#L293-L312'
+    title: 'CLI v2.5.1 drops a copy of the XR from observed resources'
+  - id: v2-5-1-observed-xr-filter-test
+    resource: 'https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/cmd/crossplane/render/convert_test.go#L33'
+    title: 'CLI v2.5.1 observed XR filter test'
   - id: v2-4-missing-schema-fallback
     resource: 'https://github.com/crossplane/cli/blob/ef9b974770a45e085aacee3b2cdda6284ab6cf51/pkg/validate/validate.go#L87-L91'
     title: 'CLI v2.4.0 missing-schema result for unknown GVKs'
@@ -180,6 +186,12 @@ crossplane composition render \
   example.yaml composition.yaml functions.yaml \
   --observed-resources observed-resources.yaml
 ```
+
+Output of an earlier render can be reused as this input. It starts with the XR,
+and from CLI v2.5.1 `render` ignores an observed resource that has the same
+API version, kind, namespace, and name as the XR argument. In earlier releases
+that copy replaced the real XR and blanked its UID, so every composed resource
+was dropped.[^v2-5-1-observed-xr-filter][^v2-5-1-observed-xr-filter-test]
 
 See [the composition project layout](/core/composition-project-layout.md) for
 a starting file arrangement, and [xprin test suites](/tools/xprin-test-suites.md)
@@ -302,5 +314,7 @@ not change the documented v2.4.0 behavior.[^pr-148-change-validation-image-defau
 [^v2-5-builtin-tests]: [CLI v2.5.0 built-in validation tests](https://github.com/crossplane/cli/blob/1acb525095a4e43c9a765954efa66a47667a432b/pkg/validate/validate_test.go#L295-L336)
 [^v2-5-validate-exit]: [CLI v2.5.0 validation exit behavior](https://github.com/crossplane/cli/blob/1acb525095a4e43c9a765954efa66a47667a432b/pkg/validate/validate.go#L207-L218)
 [^v2-5-validate-command-exit]: [CLI v2.5.0 resource validate returns the validation result error](https://github.com/crossplane/cli/blob/1acb525095a4e43c9a765954efa66a47667a432b/cmd/crossplane/validate/cmd.go#L154-L163)
+[^v2-5-1-observed-xr-filter]: [CLI v2.5.1 drops a copy of the XR from observed resources](https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/cmd/crossplane/render/convert.go#L293-L312)
+[^v2-5-1-observed-xr-filter-test]: [CLI v2.5.1 observed XR filter test](https://github.com/crossplane/cli/blob/e3483888e356949b176fb5dc8ea2cc15188e99b2/cmd/crossplane/render/convert_test.go#L33)
 [^v2-4-missing-schema-fallback]: [CLI v2.4.0 missing-schema result for unknown GVKs](https://github.com/crossplane/cli/blob/ef9b974770a45e085aacee3b2cdda6284ab6cf51/pkg/validate/validate.go#L87-L91)
 [^pr-197-merge-commit]: [PR #197 merge commit: validate Kubernetes built-ins](https://github.com/crossplane/cli/commit/cf03c1d2c1db3f8a67fc4785373e50c71a9038c4); release containment checked by git ancestry on 2026-10-16.
